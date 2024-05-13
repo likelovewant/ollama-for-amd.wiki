@@ -2,20 +2,22 @@ Welcome to the ollama-for-amd wiki!
 
 ## Development
 
-Make preparation as guide on [Development] (https://github.com/ollama/ollama/blob/main/docs/development.md)
+Make preparation as guide on [Development](https://github.com/ollama/ollama/blob/main/docs/development.md)
 
 
 ## Download  
 git clone ollama repo 
-
-`git clone https://github.com/ollama/ollama.git`
+```
+git clone https://github.com/ollama/ollama.git
+```
+or git clone from this repo with the edited version.
 
 ## Edit
 
 Then edit the file
-
-` https://github.com/ollama/ollama/blob/main/llm/generate/gen_windows.ps1`
-
+```
+https://github.com/ollama/ollama/blob/main/llm/generate/gen_windows.ps1
+```
 add your gpu on the gpu list.
 
 official support list  
@@ -35,16 +37,20 @@ if support ,please use the ollama official version.you don't need to build anyth
 
 If your GPU is not on the list, you may need to build your own roclabs, please follow the instructions in [learn how to build rocblas](https://github.com/likelovewant/stable-diffusion-webui-forge-on-amd#extra-if-you-do-not-need-build-roclabs-or-already-have-library-please-skip-this-)
 
-Or find the availbe rocblas for `gfx803、gfx900、gfx1010、gfx1031、gfx1032、 gfx1032、 gfx1103` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/tree/main)
+Or find the availbe rocblas for 
 
-For others , please build yourself or search from others source .
+`gfx803、gfx900、gfx1010、gfx1031、gfx1032、 gfx1032` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/blob/main/rocBLAS-HIP5.7.1-win.rar)
+
+`gfx1035` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/blob/main/gfx1035%20amd680%20rembrandt%20V2.7z)
+
+For others , please build yourself or search from others source .you may also leave a message on issues to get gupport from cmomunity
 
 Place `rocblas.dll` into `C:\Program Files\AMD\ROCm\5.7\bin`( this fold will appear after install HIP SKD ) replace the origianl one ,replace `library `within `rocblas\library` , 
 
 After done .
 
 ## Build 
-Then follow the guide[here](https://github.com/ollama/ollama/blob/main/app/README.md)
+Then follow the guide [here](https://github.com/ollama/ollama/blob/main/app/README.md)
 
 
 If you want to build the installer, youll need to install https://jrsoftware.org/isinfo.php
@@ -68,7 +74,7 @@ If you want to test whether its works .please download the demo release from [re
 
 Mention in above `Rocblas support`  replace files in the ollama program folder with your gpu arch `rocblas.dll` file and `library` folder，eg the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .
 
-Note: For gfx 1103 (amd780m ), you don't need to replace anything , it's nativly support by this repo. gfx803 turn out not working .
+Note: For` gfx 1103 (amd780m )`, you don't need to replace anything , it's nativly support by this repo. gfx803 and gfx1010 reported not working  .
 
 
 
