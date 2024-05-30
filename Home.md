@@ -37,9 +37,11 @@ if support ,please use the ollama official version.you don't need to build anyth
 
 If your GPU is not on the list, you may need to build your own roclabs, please follow the instructions in [learn how to build rocblas](https://github.com/likelovewant/stable-diffusion-webui-forge-on-amd#extra-if-you-do-not-need-build-roclabs-or-already-have-library-please-skip-this-)
 
-Or find the availbe rocblas for 
+Or find the availbe rocblas for [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/blob/main/rocBLAS-HIP5.7.1-win.rar)
 
 `gfx803、gfx900、gfx1010、gfx1031、gfx1032、 gfx1032` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/blob/main/rocBLAS-HIP5.7.1-win.rar)
+
+`gfx1010、gfx1101、gfx1012、gfx1031、gfx1032、gfx1033、gfx1034、gfx1035、gfx1036、gfx1103`  [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-HIP5.7.0-win.7z)
 
 `gfx1035` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/blob/main/gfx1035%20amd680%20rembrandt%20V2.7z)
 
