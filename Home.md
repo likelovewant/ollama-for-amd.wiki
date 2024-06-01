@@ -45,6 +45,8 @@ Or find the availbe rocblas for [here](https://github.com/likelovewant/ROCmLibs-
 
 `gfx1035` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/blob/main/gfx1035%20amd680%20rembrandt%20V2.7z)
 
+`gfx902` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx902.7z)
+
 For others , please build yourself or search from others source .you may also leave a message on issues to get gupport from cmomunity
 
 Place `rocblas.dll` into `C:\Program Files\AMD\ROCm\5.7\bin`( this fold will appear after install HIP SKD ) replace the origianl one ,replace `library `within `rocblas\library` , 
@@ -76,7 +78,7 @@ If you want to test whether its works .please download the demo release from [re
 
 Mention in above `Rocblas support`  replace files in the ollama program folder with your gpu arch `rocblas.dll` file and `library` folder，eg the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .
 
-Note: For` gfx 1103 (amd780m )`, you don't need to replace anything , it's nativly support by this repo. gfx803 and gfx1010 reported not working  .
+Note: For` gfx1010、gfx1101、gfx1012、gfx1031、gfx1032、gfx1033、gfx1034、gfx1035、gfx1036、gfx1103`, you don't need to replace anything , it's nativly support by this repo. gfx803 reported partily working  .
 
 
 
