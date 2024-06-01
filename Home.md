@@ -47,7 +47,10 @@ Or find the availbe rocblas for [here](https://github.com/likelovewant/ROCmLibs-
 
 `gfx902` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx902.7z)
 
-For others , please build yourself or search from others source .you may also leave a message on issues to get gupport from cmomunity
+`gfx940、gfx941、gfx942` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx940_%20gfx941_%20gfx942.7z)
+
+
+For others , please build yourself or search from others source .you may also leave a message on issues to get gupport from community
 
 Place `rocblas.dll` into `C:\Program Files\AMD\ROCm\5.7\bin`( this fold will appear after install HIP SKD ) replace the origianl one ,replace `library `within `rocblas\library` , 
 
