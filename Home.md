@@ -41,7 +41,9 @@ Or find the availbe rocblas for [here](https://github.com/likelovewant/ROCmLibs-
 
 `gfx803、gfx900、gfx1010、gfx1031、gfx1032、 gfx1032` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/blob/main/rocBLAS-HIP5.7.1-win.rar)
 
-`gfx1010、gfx1101、gfx1012、gfx1031、gfx1032、gfx1033、gfx1034、gfx1035、gfx1036、gfx1103`  [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-HIP5.7.0-win.7z)
+`gfx1010、gfx1101、gfx1012、gfx1031、gfx1032、gfx1033、gfx1034、gfx1035、gfx1036、gfx1103` on  [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-HIP5.7.0-win.7z) (large, over 1.4G )
+
+`gfx1010、gfx1011、gfx1012、gfx1030、gfx1031、gfx1032、gfx1034、gfx1035、gfx1036、gfx1100、gfx1101、gfx1102、gfx1103` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Rocm%20rocblas%20HIP5.7.0.V2.7z)( large, over 1.6G)
 
 `gfx1035` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/blob/main/gfx1035%20amd680%20rembrandt%20V2.7z)
 
@@ -81,7 +83,8 @@ If you want to test whether its works .please download the demo release from [re
 
 Mention in above `Rocblas support`  replace files in the ollama program folder with your gpu arch `rocblas.dll` file and `library` folder，eg the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .
 
-Note: For` gfx1010、gfx1101、gfx1012、gfx1031、gfx1032、gfx1033、gfx1034、gfx1035、gfx1036、gfx1103`, you don't need to replace anything , it's nativly support by this repo. gfx803 reported partily working  .
+Note: For` gfx1103( AMD 780M`, you don't need to replace anything , it's nativly support by this repo. gfx803 reported partily working due to it hip memory wrongly detected ,that's a bug in llama.cpp , will fixed untill llama.cpp fix its issue  .
+Note: Don't click the update if there is a update message pop it , the update information from ollama official , if you click the update ,you may lose the gpu support. please manuly download from this repo .
 
 
 
