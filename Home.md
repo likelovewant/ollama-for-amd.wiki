@@ -48,9 +48,10 @@ Or find the availbe rocblas for [here](https://github.com/likelovewant/ROCmLibs-
 `gfx1035` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/gfx1035%20amd680%20rembrandt%20V2.7z)
 
 `gfx902` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx902.7z)
+`gfx90c` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx90c%20and%20building%20guide.7z)
 
 `gfx940、gfx941、gfx942` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx940_%20gfx941_%20gfx942.7z)
-
+`gfx906` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx906.7z)
 
 For others , please build yourself or search from others source .you may also leave a message on issues to get gupport from community
 
