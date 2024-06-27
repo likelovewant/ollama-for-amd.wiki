@@ -87,5 +87,10 @@ Mention in above `Rocblas support`  replace files in the ollama program folder w
 Note: For` gfx1103( AMD 780M`, you don't need to replace anything , it's nativly support by this repo. gfx803 reported partily working due to it hip memory wrongly detected ,that's a bug in llama.cpp , will fixed untill llama.cpp fix its issue  .
 Note: Don't click the update if there is a update message pop it , the update information from ollama official , if you click the update ,you may lose the gpu support. please manuly download from this repo .
 
+## Update
+
+if you use this demo relesase version. Don't not clik the update if the ollama pop up undate available .The update came from ollama official , instead ,you need to came back this release page to manuly download the udpate one . otherwise , you ollama will only run on your cpu rather than your gpu. 
+
+
 
 
