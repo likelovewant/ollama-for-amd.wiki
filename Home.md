@@ -1,5 +1,8 @@
 Welcome to the ollama-for-amd wiki!
 
+## Tips
+Tips， if you are not a coder ,you may skip those steps to use the demo release version in last steps and replace the `rocblas files` in 
+`Rocblas Support Section`
 ## Development
 
 Make preparation as guide on [Development](https://github.com/ollama/ollama/blob/main/docs/development.md)
@@ -25,7 +28,7 @@ official support list
 
 example extra list add on this repo. 
 
-`"gfx803" "gfx902"  "gfx904""gfx940" "gfx941" "gfx942" "gfx1010" "gfx1011" "gfx1012" "gfx1030" "gfx1031"  "gfx1032""gfx1034" "gfx1035" "gfx1036" "gfx1103" `
+`"gfx803" "gfx902"  "gfx904""gfx90c:xnack-""gfx940" "gfx941" "gfx942" "gfx1010" "gfx1011" "gfx1012:xnack-" "gfx1030" "gfx1031"  "gfx1032""gfx1034" "gfx1035" "gfx1036" "gfx1103" `
 
 
 ## Rocblas support
@@ -37,7 +40,7 @@ if support ,please use the ollama official version.you don't need to build anyth
 
 If your GPU is not on the list, you may need to build your own roclabs, please follow the instructions in [learn how to build rocblas](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/wiki)
 
-Or find the availbe rocblas for [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU)
+Or find the available rocblas for [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU)， chose only one of theme if your gpu show up in several package.
 
 `gfx803、gfx900、gfx1010、gfx1031、gfx1032` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-HIP5.7.1-win.rar)
 
@@ -85,11 +88,12 @@ If you want to test whether its works .please download the demo release from [re
 Mention in above `Rocblas support`  replace files in the ollama program folder with your gpu arch `rocblas.dll` file and `library` folder，eg the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .
 
 Note: For` gfx1103( AMD 780M`, you don't need to replace anything , it's nativly support by this repo. gfx803 reported partily working due to it hip memory wrongly detected ,that's a bug in llama.cpp , will fixed untill llama.cpp fix its issue  .
-Note: Don't click the update if there is a update message pop it , the update information from ollama official , if you click the update ,you may lose the gpu support. please manuly download from this repo .
+For `gfx90c` features with `xnack-` and other arch like` gfx1012:xnack-`, need to add this HSA_OVERRIDE_GFX_VERSION=9.0.12 in your System Variables .And HSA_OVERRIDE_GFX_VERSION=10.1.2 for gfx1012 . more information , you may refer it [How to set the path and environment variables in Windows](https://www.computerhope.com/issues/ch000549.htm)
 
-## Update
+### Note: Don't click the update 
+##  Update
 
-if you use this demo relesase version. Don't not clik the update if the ollama pop up undate available .The update came from ollama official , instead ,you need to came back this release page to manuly download the udpate one . otherwise , you ollama will only run on your cpu rather than your gpu. 
+if you use this demo relesase version. Don't not clik the update if the ollama pop up undate available .The update came from ollama official , instead ,you need to came back this release page to manuly download the udpate one . otherwise , your ollama will only run on your cpu rather than your gpu. 
 
 
 
