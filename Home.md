@@ -44,9 +44,7 @@ Or find the available rocblas for [here](https://github.com/likelovewant/ROCmLib
 
 `gfx803、gfx900、gfx1010、gfx1031、gfx1032` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-HIP5.7.1-win.rar)
 
-`gfx1010、gfx1101、gfx1012、gfx1031、gfx1032、gfx1033、gfx1034、gfx1035、gfx1036、gfx1103` on  [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-HIP5.7.0-win.7z) (large, over 1.4G )
-
-`gfx1010、gfx1011、gfx1012、gfx1030、gfx1031、gfx1032、gfx1034、gfx1035、gfx1036、gfx1100、gfx1101、gfx1102、gfx1103` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Rocm%20rocblas%20HIP5.7.0.V2.7z)( large, over 1.6G)
+`gfx1010、gfx1011、gfx1012、gfx1030、gfx1031、gfx1032、gfx1034、gfx1035、gfx1036、gfx1100、gfx1101、gfx1102、gfx1103` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Rocm%20rocblas%20HIP5.7.0.V2.7z)( around 20MB , unziped upto 1.6G)
 
 `gfx1035` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/gfx1035%20amd680%20rembrandt%20V2.7z)
 
