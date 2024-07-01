@@ -28,7 +28,7 @@ official support list
 
 example extra list add on this repo. 
 
-`"gfx803" "gfx902"  "gfx904""gfx90c:xnack-""gfx940" "gfx941" "gfx942" "gfx1010" "gfx1011" "gfx1012:xnack-" "gfx1030" "gfx1031"  "gfx1032""gfx1034" "gfx1035" "gfx1036" "gfx1103" `
+`"gfx803" "gfx902"  "gfx90c:xnack-""gfx940" "gfx941" "gfx942" "gfx1010" "gfx1011" "gfx1012:xnack-" "gfx1030" "gfx1031"  "gfx1032""gfx1034" "gfx1035" "gfx1036" "gfx1103" `
 
 
 ## Rocblas support
@@ -40,19 +40,17 @@ if support ,please use the ollama official version.you don't need to build anyth
 
 If your GPU is not on the list, you may need to build your own roclabs, please follow the instructions in [learn how to build rocblas](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/wiki)
 
-Or find the available rocblas for [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU)， chose only one of theme if your gpu show up in several package.
+Or find the available rocblas for [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU)， chose only one of them if your gpu show up in several packages.
 
 `gfx803、gfx900、gfx1010、gfx1031、gfx1032` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-HIP5.7.1-win.rar)
 
-`gfx1010、gfx1011、gfx1012、gfx1030、gfx1031、gfx1032、gfx1034、gfx1035、gfx1036、gfx1100、gfx1101、gfx1102、gfx1103` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Rocm%20rocblas%20HIP5.7.0.V2.7z)( around 20MB , unziped upto 1.6G)
-
+`gfx1010、gfx1011、gfx1012、gfx1030、gfx1031、gfx1032、gfx1034、gfx1035、gfx1036、gfx1100、gfx1101、gfx1102、gfx1103` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Rocm%20rocblas%20HIP5.7.0.V2.7z)( around 20MB , unziped up to 1.6G)
+`gfx1033` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-HIP5.7.0-win.7z)
 `gfx1035` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/gfx1035%20amd680%20rembrandt%20V2.7z)
 
 `gfx902` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx902.7z)
 `gfx90c` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx90c%20and%20building%20guide.7z)
-
 `gfx940、gfx941、gfx942` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx940_%20gfx941_%20gfx942.7z)
-`gfx906` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx906.7z)
 
 For others , please build yourself or search from others source .you may also leave a message on issues to get gupport from community
 
@@ -75,18 +73,26 @@ run
 
 `powershell -ExecutionPolicy Bypass -File .\scripts\build_windows.ps1`
 
-after done the installer `OllamaSetup.exe` will availbel in the dist folder .
+after done the installer `OllamaSetup.exe` will available in the dist folder .
 
-run the installer , its will work as exactly as the offocial release one .
+run the installer , its will work as exactly as the official release one .
 
 ## Demo release version.
 
-If you want to test whether its works .please download the demo release from [release page](https://github.com/likelovewant/ollama-for-amd/releases)
+If you want to test whether its works before build .please download the demo release from [release page](https://github.com/likelovewant/ollama-for-amd/releases)
 
 Mention in above `Rocblas support`  replace files in the ollama program folder with your gpu arch `rocblas.dll` file and `library` folder，eg the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .
 
 Note: For` gfx1103( AMD 780M`, you don't need to replace anything , it's nativly support by this repo. gfx803 reported partily working due to it hip memory wrongly detected ,that's a bug in llama.cpp , will fixed untill llama.cpp fix its issue  .
-For `gfx90c` features with `xnack-` and other arch like` gfx1012:xnack-`, need to add this HSA_OVERRIDE_GFX_VERSION=9.0.12 in your System Variables .And HSA_OVERRIDE_GFX_VERSION=10.1.2 for gfx1012 . more information , you may refer it [How to set the path and environment variables in Windows](https://www.computerhope.com/issues/ch000549.htm)
+
+For `gfx90c` features with `xnack-` and other arch like` gfx1012:xnack-`, need to add this HSA_OVERRIDE_GFX_VERSION=9.0.12 in your System Variables .And HSA_OVERRIDE_GFX_VERSION=10.1.2 for gfx1012 . More information , you may refer it [How to set the path and environment variables in Windows](https://www.computerhope.com/issues/ch000549.htm)
+and start the server in `C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`:
+
+./ollama serve
+Finally, in a separate shell, run a model(eg):
+
+./ollama run llama3
+
 
 ### Note: Don't click the update 
 ##  Update
