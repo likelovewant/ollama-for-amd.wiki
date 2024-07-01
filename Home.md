@@ -86,7 +86,7 @@ Mention in above `Rocblas support`  replace files in the ollama program folder w
 Note: For` gfx1103( AMD 780M`, you don't need to replace anything , it's nativly support by this repo. gfx803 reported partily working due to it hip memory wrongly detected ,that's a bug in llama.cpp , will fixed untill llama.cpp fix its issue  .
 
 For `gfx90c` features with `xnack-` and other arch like` gfx1012:xnack-`, need to add this HSA_OVERRIDE_GFX_VERSION=9.0.12 in your System Variables .And HSA_OVERRIDE_GFX_VERSION=10.1.2 for gfx1012 . More information , you may refer it [How to set the path and environment variables in Windows](https://www.computerhope.com/issues/ch000549.htm)
-and start the server in `C:\Users\IAM\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7`:
+and start the server in `C:\Users\usrname\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7`:
 ```
 ./ollama serve
 ```
