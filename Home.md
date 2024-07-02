@@ -62,7 +62,7 @@ Or find the available rocblas for [here](https://github.com/likelovewant/ROCmLib
 `gfx940;gfx941;gfx942`[here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx940_%20gfx941_%20gfx942.7z)
 `gfx90c:`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx90c%20and%20building%20guide.7z)
 `gfx90c:xnack-`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx90c%20xnack-%20V2.7z)
-`gfx1010:xnack-`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx1010%3A%20xnack-%20with%20building%20guide.7z)
+`gfx1010:xnack-`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx1010-%20xnack-%20with%20building%20guide.7z)
 `gfx1012:xnack-`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx1012%EF%BC%9Axnack-%20with%20building%20guide.7z)
 
 
