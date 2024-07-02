@@ -93,11 +93,11 @@ run the installer , its will work as exactly as the official release one .
 
 ## Demo release version.
 
-If you want to test whether its works before build .please download the demo release from [release page](https://github.com/likelovewant/ollama-for-amd/releases)
+If you want to test whether its works before build .please download and install the demo release from [release page](https://github.com/likelovewant/ollama-for-amd/releases)
 
-Mention in above `Rocblas support`  replace files in the ollama program folder with your gpu arch `rocblas.dll` file and `library` folder，eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .
+As guide in above `Rocblas Support`  replace files in the ollama program folder with your gpu arch `rocblas.dll` file and `library` folder，eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .
 
-Note: For` gfx1103( AMD 780M`, you don't need to replace anything , it's nativly support by this repo. gfx803 reported partily working due to it hip memory wrongly detected ,that's a bug in llama.cpp , will fixed untill llama.cpp fix its issue  .
+Note: For` gfx1103( AMD 780M`, you don't need to replace anything , it's nativly support by this repo. gfx803 reported partily working due to it hip memory wrongly detected ,that's a bug in llama.cpp , expect support untill llama.cpp fix its issue.
 
 
 Note2：Please first try the new build rocblas and library for gfx90c:xnack-,gfx1010:xnack-, gfx1012:xnack-
