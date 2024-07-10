@@ -14,8 +14,8 @@ Tips， if you are not a coder ,you may skip those steps to use the demo release
 
 ## Development
 
-Make preparation as guide on [Development](https://github.com/ollama/ollama/blob/main/docs/development.md)
-
+Make preparation as guide on [development.md on windows
+](https://github.com/ollama/ollama/blob/main/docs/development.md#windows)
 
 ## Download  
 git clone ollama repo 
