@@ -17,6 +17,8 @@ Tips， if you are not a coder ,you may skip those steps to use the demo release
 Make preparation as guide on [development.md on windows
 ](https://github.com/ollama/ollama/blob/main/docs/development.md#windows)
 
+Note:make sure you have [Strawberry Perl](https://strawberryperl.com/) installed , (as recommed by ByronLeeeee , if you come across the issue during build  `ninja: build stopped: subcommand failed`.,move the enviroment path for strawberryperl before the [MinGW-w64](https://www.mingw-w64.org/))
+
 ## Download  
 git clone ollama repo 
 ```
@@ -41,11 +43,11 @@ example extra list add on this repo.
 
 
 ## Rocblas support
-Make sure your have Hip SDK availble(Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html and have rocblas supported .)
+Make sure your have Hip SDK availble(Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html and have rocblas supported .) Currenly Hip SDK FOR 6.1.2 not support . and will be support if there is provn speed benefit .
 
 
 A list of compatible GPUs can be found [here](https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html).  
-if support ,please use the ollama official version.you don't need to build anything except you want to learn how to build .
+if support ,please use the ollama official version.you don't need to build anything except you want to learn how to build . (ie,gfx906,gfx1030,gfx1100,gfx1101,gfx1102)
 
 If your GPU is not on the list, you may need to build your own roclabs, please follow the instructions in [learn how to build rocblas](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/wiki)
 
@@ -60,8 +62,7 @@ Or find the available rocblas for [here](https://github.com/likelovewant/ROCmLib
 
 `gfx902` on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx902.7z)
 `gfx940;gfx941;gfx942`[here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx940_%20gfx941_%20gfx942.7z)
-`gfx90c:`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx90c%20and%20building%20guide.7z)
-`gfx90c:xnack-`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx90c%20xnack-%20V2.7z)
+`gfx90c:`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx90c%20workable.7z))
 `gfx1010:xnack-`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx1010-%20xnack-%20with%20building%20guide.7z)
 `gfx1012:xnack-`on [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocblas%20for%20gfx1012%EF%BC%9Axnack-%20with%20building%20guide.7z)
 
