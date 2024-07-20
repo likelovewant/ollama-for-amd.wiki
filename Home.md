@@ -52,7 +52,7 @@ or simpley cone this repo.
    "gfx1103"`
 
 
-## **Rocblas Support**
+## **ROCm Support**
 
 * Ensure you have a compatible Hip SDK installed. Install HIP SDK 5.7 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
@@ -124,11 +124,16 @@ folder. This will work exactly like the official release.
 
 * **Test Drive Ollama:** If you want to test before building from source, download and install a demo release from
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases).
-* **Replace Files:**  As instructed in the release notes, replace files in your Ollama program folder with the
+* **Replace Files:**  As instructed in the ROCm supprot, replace files in your Ollama program folder with the
 `rocblas.dll` and `library` folder from the demo release that matches your GPU architecture.(eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .)
+
 
 **Important Notes:**
 
+**Try pre-built ROCm libraries:**
+    * Some pre-built `rocblas` libraries are available for specific GPUs at:
+[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+    * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
  **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
 
