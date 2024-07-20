@@ -14,10 +14,10 @@ problem and provide better assistance. Thanks for being part of this community e
 
 **Tips**
 
-* If you're not a coder, you can skip the development steps and use the demo release version mentioned later.
+* If you're not a coder, you can skip the development steps and use the **Demo Release Version** mentioned later.
 *  For using the demo, simply replace the `rocblas files` in the `Rocblas Support Section`.
 
-**Development Guide**
+## **Development Guide**
 
 
 Follow the guide on [development.md](https://github.com/ollama/ollama/blob/main/docs/development.md#windows) for
@@ -26,7 +26,7 @@ Windows development setup.
 build error like "ninja: build stopped: subcommand failed", try moving the Strawberry Perl environment path before
 the [MinGW-w64](https://www.mingw-w64.org/) path.（ Thanks ByronLeeeee for this tips)
 
-**Downloading & Editing**
+## **Downloading & Editing**
 
 1. **Clone the Ollama Repository:**
    ```bash
@@ -52,7 +52,7 @@ or simpley cone this repo.
    "gfx1103"`
 
 
-**Rocblas Support**
+## **Rocblas Support**
 
 * Ensure you have a compatible Hip SDK installed. Install HIP SDK 5.7 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
@@ -69,8 +69,8 @@ want to learn how. (Examples: gfx906, gfx1030, gfx1100, gfx1101, gfx1102)
 **If your GPU is not on the list:**
 * **Try pre-built ROCm libraries:**
     * Some pre-built `rocblas` libraries are available for specific GPUs at:
-[ROCmLibs](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
-    * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1033`).
+[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+    * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
 **Building ROCm libraries:**
 * You may need to build `rocblas` yourself if a pre-built version is not available for your GPU.
@@ -90,7 +90,7 @@ want to learn how. (Examples: gfx906, gfx1030, gfx1100, gfx1101, gfx1102)
 * If you encounter issues or need assistance in rocblas and library, please leave a message on the project's [issues
 page](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues) for community support.
 
-Building the ollama.exe:**
+## Building the ollama.exe:**
 ```
 $env:CGO_ENABLED="1"
 go generate ./...
@@ -108,7 +108,7 @@ Finally, in a separate shell, run a model(eg):
 ```
 
 
-Building the Installer:**
+## Building the Installer:**
 
 * **Install Inno Setup:** To build an installer for Ollama, you'll need to install Inno Setup:
 [https://jrsoftware.org/isinfo.php](https://jrsoftware.org/isinfo.php).
@@ -120,21 +120,22 @@ Building the Installer:**
 * **The Installer:**  After the build is complete, you'll find the `OllamaSetup.exe` installer in the `dist`
 folder. This will work exactly like the official release.
 
-** Demo Release Version:**
+## **Demo Release Version:**
 
 * **Test Drive Ollama:** If you want to test before building from source, download and install a demo release from
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases).
 * **Replace Files:**  As instructed in the release notes, replace files in your Ollama program folder with the
 `rocblas.dll` and `library` folder from the demo release that matches your GPU architecture.(eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .)
 
-** Important Notes:**
+**Important Notes:**
 
 
- * **gfx1103 (AMD 780M):** This GPU is natively supported by this repository, so no file replacements are needed.
-* ** gfx803:**  This GPU has reported partial functionality due to a bug in llama.cpp that incorrectly detects HIP
+ **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
+
+**gfx803** has reported partial functionality due to a bug in llama.cpp that incorrectly detects HIP
 memory. Support for this architecture will be added when llama.cpp fixes the issue.
 
-* ** gfx90c:xnack-, gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
+**gfx90c:xnack-, gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
    * Start by trying the pre-built `rocblas` and `library` files for your GPU.
    * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the
 Windows documentation for guidance on setting environment variables:
