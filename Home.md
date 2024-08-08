@@ -3,19 +3,24 @@ Welcome to the ollama-for-amd wiki!
 
 
 This wiki aims to extend support for AMD GPUs that Ollama Official doesn't currently cover due to limitations in
-official ROCm on Windows. Our goal is to remove these GPU limitations and include support for more AMD
-graphics card models.  Remember, this help is provided voluntarily by our community.
+official ROCm on Windows. The goal is to remove these GPU limitations and include support for more AMD
+graphics card models.  Remember, this help is provided voluntarily by community.
 
+(**For those who prefer another language, right-click and use the auto-translate feature in your browser or
+device. Most platforms have this built-in!**.)
 
 **Need Help?**
 
-If you run into any issues, please share your server logs in the issue section. This helps us understand the
-problem and provide better assistance. Thanks for being part of this community effort!
+If you run into any issues, please share your server logs in the [issue section](https://github.com/likelovewant/ollama-for-amd/issues). This helps us understand the
+problem and provide better assistance. Thanks for being part of this community effort! or seeking help from [Ollama issues section](https://github.com/ollama/ollama/issues), "If you suspect the issue originates from the Ollama program itself, please hold off on further troubleshooting for now. ollama teams are working on updates to address this problem. Keep an eye out for a new release!"
 
-**Tips**
+**Tips** **Compilation Not Required? Try the Demo!**
 
-* If you're not a coder, you can skip the development steps and use the **Demo Release Version** mentioned later.
-*  For using the demo, simply replace the `rocblas files` in the `Rocblas Support Section`.
+If you're not comfortable compiling or build the software yourself, no problem! You can skip the development steps and jump
+straight to using the **Demo Release Version**.
+
+To use the demo, simply replace the `rocblas files` in the `Rocblas Support Section` with those provided in the
+demo release.
 
 ## **Development Guide**
 
@@ -63,7 +68,7 @@ significant speed benefits.
 You can find a complete list of officially supported GPUs here:
 [rocm.docs.amd.com](https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html)
 
-For **supported GPUs**, please use the official ROCm version from AMD. You don't need to build anything unless you
+For **supported GPUs**, please use the official ROCm version from AMD also the Ollama Official. You don't need to build anything unless you
 want to learn how. (Examples: gfx906, gfx1030, gfx1100, gfx1101, gfx1102)
 
 **If your GPU is not on the list:**
@@ -126,30 +131,26 @@ folder. This will work exactly like the official release.
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases).
 * **Replace Files:**  As instructed in the ROCm supprot, replace files in your Ollama program folder with the
 `rocblas.dll` and `library` folder from the demo release that matches your GPU architecture.(eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .)
-
-
-**Important Notes:**
-
 **Try pre-built ROCm libraries:**
     * Some pre-built `rocblas` libraries are available for specific GPUs at:
 [ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
     * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
+**Important Notes:**
+
+
  **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
 
-**gfx803** has reported partial functionality due to a bug in llama.cpp that incorrectly detects HIP
-memory. Support for this architecture will be added when llama.cpp fixes the issue.
+ **gfx803**  hip memory error fixed by this libs [rocm.gfx803.optic.test.version.7z](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.5.7/rocm.gfx803.optic.test.version.7z)
 
-**gfx90c:xnack-, gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
+ **gfx90c:xnack-, gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
    * Start by trying the pre-built `rocblas` and `library` files for your GPU.
-   * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the
-Windows documentation for guidance on setting environment variables:
+   * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
 [https://www.computerhope.com/issues/ch000549.htm](https://www.computerhope.com/issues/ch000549.htm).
 
 
 * **Running Your Models:** After setting up ROCm and Ollama, run your models in a separate shell using the
 command: `./ollama run [model name]`, replacing "[model name]" with the actual name of your model.
-
 
 
 and start the server in `C:\Users\usrname\AppData\Local\Programs\Ollama\`:
