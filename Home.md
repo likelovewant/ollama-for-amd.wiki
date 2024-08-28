@@ -59,10 +59,9 @@ or simpley cone this repo.
 
 ## **ROCm Support**
 
-* Ensure you have a compatible Hip SDK installed. Install HIP SDK 5.7 from
+* Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
-* **Important:** Currently, HIP SDK 6.1.2 is not supported. Support for this version will be added if there are
-significant speed benefits.
+* **Important:** Currently, HIP SDK 5.7 is out of supported. 
 
 **Official AMD ROCm Supported GPUs:**
 You can find a complete list of officially supported GPUs here:
@@ -74,7 +73,7 @@ want to learn how. (Examples: gfx906, gfx1030, gfx1100, gfx1101, gfx1102)
 **If your GPU is not on the list:**
 * **Try pre-built ROCm libraries:**
     * Some pre-built `rocblas` libraries are available for specific GPUs at:
-[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+[ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
     * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
 **Building ROCm libraries:**
@@ -84,8 +83,8 @@ want to learn how. (Examples: gfx906, gfx1030, gfx1100, gfx1101, gfx1102)
 
 **Installing and Replacing Libraries:**
 
-1. **Install HIP SDK:** This will create a `C:\Program Files\AMD\ROCm\5.7\bin` folder.
-2. **Place `rocblas.dll` in the `C:\Program Files\AMD\ROCm\5.7\bin` folder.** Replace any existing `rocblas.dll`.
+1. **Install HIP SDK:** This will create a `C:\Program Files\AMD\ROCm\6.1\bin` folder.
+2. **Place `rocblas.dll` in the `C:\Program Files\AMD\ROCm\6.1\bin` folder.** Replace any existing `rocblas.dll`.
 3. **Replace `library` within `rocblas\library`:** This ensures your code uses the correct library files.
 
 
@@ -133,7 +132,7 @@ folder. This will work exactly like the official release.
 `rocblas.dll` and `library` folder from the demo release that matches your GPU architecture.(eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\rocm`） this report will not update regulary ,serve an example only .)
 **Try pre-built ROCm libraries:**
     * Some pre-built `rocblas` libraries are available for specific GPUs at:
-[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+[ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
     * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
 **Important Notes:**
@@ -141,7 +140,7 @@ folder. This will work exactly like the official release.
 
  **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
 
- **gfx803**  hip memory error fixed by this libs [rocm.gfx803.optic.test.version.7z](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.5.7/rocm.gfx803.optic.test.version.7z)
+ **gfx803**  hip memory error fixed by this libs [rocm.gfx803.optic.vega10.logic.hip.sdk.6.1.2.7z](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.1.2/rocm.gfx803.optic.vega10.logic.hip.sdk.6.1.2.7z)
 
  **gfx90c:xnack-, gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
    * Start by trying the pre-built `rocblas` and `library` files for your GPU.
