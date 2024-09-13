@@ -147,6 +147,7 @@ folder. This will work exactly like the official release.
    * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
 [https://www.computerhope.com/issues/ch000549.htm](https://www.computerhope.com/issues/ch000549.htm).
 
+Update :received feedback gfx90c:xnack- can not detacted in Hip SDK 6.1.2. And there is no way to make it running . please consider build ollama from source with Hip SDK 5.7 yourself .the libs for 5.7 available at [HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
 
 * **Running Your Models:** After setting up ROCm and Ollama, run your models in a separate shell using the
 command: `./ollama run [model name]`, replacing "[model name]" with the actual name of your model.
@@ -164,4 +165,8 @@ Finally, in a separate shell, run a model(eg):
 you. Download updates manually from this release page:
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases)
 
-
+## **Trouble shootings:**
+**`error 0xc0000005`**
+` ` 
+1. make sure get the latest drivers.and replace the files match your gpu.
+2. some proven solutions as shows in [8#](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues/8#issuecomment-2344082165),[14#](https://github.com/likelovewant/ollama-for-amd/issues/14#issuecomment-2345362887),[18#](https://github.com/likelovewant/ollama-for-amd/issues/18#issue-2523775461)
