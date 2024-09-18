@@ -61,7 +61,7 @@ or simpley cone this repo.
 
 * Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
-* **Important:** Currently, HIP SDK 5.7 is out of supported. 
+* **Important:** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the amdhip64_6.dll to amdhip64.dll in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/gpu/amd_hip_windows.go) and line 40,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /gpu/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
 
 **Official AMD ROCm Supported GPUs:**
 You can find a complete list of officially supported GPUs here:
@@ -73,8 +73,12 @@ want to learn how. (Examples: gfx906, gfx1030, gfx1100, gfx1101, gfx1102)
 **If your GPU is not on the list:**
 * **Try pre-built ROCm libraries:**
     * Some pre-built `rocblas` libraries are available for specific GPUs at:
+
 [ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
-    * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
+
+[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+   
+ * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
 **Building ROCm libraries:**
 * You may need to build `rocblas` yourself if a pre-built version is not available for your GPU.
@@ -87,7 +91,7 @@ want to learn how. (Examples: gfx906, gfx1030, gfx1100, gfx1101, gfx1102)
 2. **Place `rocblas.dll` in the `C:\Program Files\AMD\ROCm\6.1\bin` folder.** Replace any existing `rocblas.dll`.
 3. **Replace `library` within `rocblas\library`:** This ensures your code uses the correct library files.
 
-
+(change the path to 5.7 if you want to work on HIP 5.7 )
 
 **Community Support:**
 
@@ -169,4 +173,5 @@ you. Download updates manually from this release page:
 **`error 0xc0000005`**
 ` ` 
 1. make sure get the latest drivers.and replace the files match your gpu.
-2. some proven solutions as shows in [8#](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues/8#issuecomment-2344082165),[14#](https://github.com/likelovewant/ollama-for-amd/issues/14#issuecomment-2345362887),[18#](https://github.com/likelovewant/ollama-for-amd/issues/18#issue-2523775461)
+2. some proven solutions as shows in [8#](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues/8#issuecomment-2344082165),[14#](https://github.com/likelovewant/ollama-for-amd/issues/14#issuecomment-2345362887),[18#](https://github.com/likelovewant/ollama-for-amd/issues/18#issue-2523775461),by mannuly move the all the `.dll` files  in `Ollama\lib\ollama` and `rocblas` folder into `Ollama\lib\ollama\runners\rocm_v6.1`. 
+
