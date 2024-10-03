@@ -169,6 +169,7 @@ Finally, in a separate shell, run a model(eg):
 you. Download updates manually from this release page:
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases)
 
+* **or update** via [Ollama-For-AMD-Installer](https://github.com/ByronLeeeee/Ollama-For-AMD-Installer) created by [ByronLeeeee](https://github.com/likelovewant/ollama-for-amd/issues/21), a simply click will do the update and replace libs process .
 ## **Trouble shootings:**
 **`error 0xc0000005`**
 ` ` 
