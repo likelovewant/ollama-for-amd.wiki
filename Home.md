@@ -144,14 +144,14 @@ folder. This will work exactly like the official release.
 
  **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
 
- **gfx803**  hip memory error fixed by this libs [rocm.gfx803.optic.vega10.logic.hip.sdk.6.1.2.7z](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.1.2/rocm.gfx803.optic.vega10.logic.hip.sdk.6.1.2.7z)
+ **gfx803**  hip memory error fixed by this rocm 5.7 libs  in rocm 5.7 ,while lost it support in hip 6.1.2 . please consider build ollama with rocm5.7 yourself if you want to test it out as only few users need it .  [rocm.gfx803.optic.vega10.logic.hip.sdk.6.1.2.7z](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.1.2/rocm.gfx803.optic.vega10.logic.hip.sdk.6.1.2.7z)
 
- **gfx90c:xnack-, gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
+ **gfx90c:xnack-( need build ollama with rocm5.7 libs yourself , faild to pass test in rocm 6.1.2 ), gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
    * Start by trying the pre-built `rocblas` and `library` files for your GPU.
    * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
 [https://www.computerhope.com/issues/ch000549.htm](https://www.computerhope.com/issues/ch000549.htm).
 
-Update :received feedback gfx90c:xnack- can not detacted in Hip SDK 6.1.2. And there is no way to make it running . please consider build ollama from source with Hip SDK 5.7 yourself .the libs for 5.7 available at [HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+Update :received feedback gfx803, gfx90c:xnack- can not detacted in Hip SDK 6.1.2. And there is no way to make it running . please consider build ollama from source with Hip SDK 5.7 yourself .the libs for 5.7 available at [HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
 
 * **Running Your Models:** After setting up ROCm and Ollama, run your models in a separate shell using the
 command: `./ollama run [model name]`, replacing "[model name]" with the actual name of your model.
