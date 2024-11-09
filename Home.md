@@ -43,7 +43,8 @@ or simpley cone this repo.
 **Edit the `gen_windows.ps1` File:**
    * Locate this file:
 [ollama/llm/generate/gen_windows.ps1](https://github.comollama/ollama/blob/main/llm/generate/gen_windows.ps1)
-   For version v0.4.0 and after 
+
+For version v0.4.0 and after 
 **Edit the `Makefile.rocm` File:**
    * Locate this file:
 [ollama/llama/make/Makefile.rocm](https://github.com/ollama/ollama/blob/main/llama/make/Makefile.rocm)
@@ -143,7 +144,8 @@ folder. This will work exactly like the official release.
 **Try pre-built ROCm libraries:**
     * Some pre-built `rocblas` libraries are available for specific GPUs at:
 [ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
-[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+
+         [ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
     * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
 **Important Notes:**
