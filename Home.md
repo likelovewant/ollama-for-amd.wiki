@@ -27,7 +27,7 @@ demo release.
 
 Follow the guide on [development.md](https://github.com/ollama/ollama/blob/main/docs/development.md#windows) for
 Windows development setup.
-* **Important:** Make sure you have [Strawberry Perl](https://strawberryperl.com/) installed. If you encounter a
+* **Important( only for version before v0.4.0):** Make sure you have [Strawberry Perl](https://strawberryperl.com/) installed. If you encounter a
 build error like "ninja: build stopped: subcommand failed", try moving the Strawberry Perl environment path before
 the [MinGW-w64](https://www.mingw-w64.org/) path.（ Thanks ByronLeeeee for this tips)
 
@@ -39,13 +39,19 @@ the [MinGW-w64](https://www.mingw-w64.org/) path.（ Thanks ByronLeeeee for this
    ```
 or simpley cone this repo.
 
-2. **Edit the `gen_windows.ps1` File:**
+2. For version before v0.4.0
+**Edit the `gen_windows.ps1` File:**
    * Locate this file:
 [ollama/llm/generate/gen_windows.ps1](https://github.comollama/ollama/blob/main/llm/generate/gen_windows.ps1)
-   * Add your GPU model to the existing list. Here's an example of the official supported list:
+   For version v0.4.0 and after 
+**Edit the `Makefile.rocm` File:**
+   * Locate this file:
+[ollama/llama/make/Makefile.rocm](https://github.com/ollama/ollama/blob/main/llama/make/Makefile.rocm)
+
+   * Add your GPU model to the existing list at line 8. Here's an example of the official supported list:
 
    ```
-   "gfx906:xnack-" "gfx1030" "gfx1100""gfx1101" "gfx1102"
+  "HIP_ARCHS_COMMON := gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030 gfx1100 gfx1101 gfx1102
    ```
 
    * Add your desired GPU models to this list (see examples in the original text).
@@ -59,16 +65,16 @@ or simpley cone this repo.
 
 ## **ROCm Support**
 
-* Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2 from
+* Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2/HIP SDK 5.7.1 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
-* **Important:** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the amdhip64_6.dll to amdhip64.dll in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/gpu/amd_hip_windows.go) and line 40,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /gpu/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
+* **Important( this is optional due to the update of upstream ,simply skip this steps unless your build won't works for your old arches ( eg, gfx803 ,gfx90c)):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the amdhip64_6.dll to amdhip64.dll in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
 
 **Official AMD ROCm Supported GPUs:**
 You can find a complete list of officially supported GPUs here:
 [rocm.docs.amd.com](https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html)
 
 For **supported GPUs**, please use the official ROCm version from AMD also the Ollama Official. You don't need to build anything unless you
-want to learn how. (Examples: gfx906, gfx1030, gfx1100, gfx1101, gfx1102)
+want to learn how. (Examples:gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030 gfx1100 gfx1101 gfx1102)
 
 **If your GPU is not on the list:**
 * **Try pre-built ROCm libraries:**
@@ -101,7 +107,7 @@ page](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues) f
 ## Building the ollama.exe:**
 ```
 $env:CGO_ENABLED="1"
-go generate ./...
+make -j 8
 go build .
 ```
 After build.
@@ -137,6 +143,7 @@ folder. This will work exactly like the official release.
 **Try pre-built ROCm libraries:**
     * Some pre-built `rocblas` libraries are available for specific GPUs at:
 [ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
+[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
     * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
 **Important Notes:**
