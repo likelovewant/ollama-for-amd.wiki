@@ -58,7 +58,7 @@ For version v0.4.0 and after
    * Add your desired GPU models to this list (see examples in the original text).
    **Example Additional GPUs for This Repo:**
 
-
+  
   `"gfx803","gfx900", "gfx902","gfx908:xnack-", "gfx90a:xnack+", "gfx90a:xnack-", "gfx940", "gfx941", "gfx942",
    "gfx90c:xnack-","gfx1010:xnack-", "gfx1011", "gfx1012:xnack-", "gfx1031", "gfx1032", "gfx1034", "gfx1035", "gfx1036",
    "gfx1103"`
@@ -147,6 +147,8 @@ folder. This will work exactly like the official release.
 
          [ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
     * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
+
+**Multi gpu Notes:** if your has multi gpu and the arches not on the support lists . please consider build your rocmlibs and olloma as the guide in above .
 
 **Important Notes:**
 
