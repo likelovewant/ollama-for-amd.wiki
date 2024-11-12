@@ -5,14 +5,18 @@ Welcome to the ollama-for-amd wiki!
 This wiki aims to extend support for AMD GPUs that Ollama Official doesn't currently cover due to limitations in
 official ROCm on Windows. The goal is to remove these GPU limitations and include support for more AMD
 graphics card models.  Remember, this help is provided voluntarily by community.
+> [!IMPORTANT] 
+"This repository is essentially a fork of ollama, primarily modified the gpu lists to work with more AMD GPUs. It doesn't introduce
+any new features beyond that."
 
 (**For those who prefer another language, right-click and use the auto-translate feature in your browser or
 device. Most platforms have this built-in!**.)
 
 **Need Help?**
 
-If you run into any issues, please share your server logs in the [issue section](https://github.com/likelovewant/ollama-for-amd/issues). This helps us understand the
-problem and provide better assistance. Thanks for being part of this community effort! or seeking help from [Ollama issues section](https://github.com/ollama/ollama/issues), "If you suspect the issue originates from the Ollama program itself, please hold off on further troubleshooting for now. ollama teams are working on updates to address this problem. Keep an eye out for a new release!"
+ issues? Please share your server logs in the [issue
+section](https://github.com/likelovewant/ollama-for-amd/issues) .also check out the official ollama issue tracker: ([ollama/issues](https://github.com/ollama/ollama/issues)) for more
+in-depth assistance or get help from similiar issue.If you suspect the issue originates from the Ollama program itself, please hold off on further troubleshooting for now. ollama teams are working on updates to address this problem. Keep an eye out for a new release!"
 
 **Tips** **Compilation Not Required? Try the Demo!**
 
