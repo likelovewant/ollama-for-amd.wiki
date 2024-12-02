@@ -21,7 +21,7 @@ in-depth assistance or get help from similiar issue.If you suspect the issue ori
 **Tips** **Compilation Not Required? Try the Demo!**
 
 If you're not comfortable compiling or build the software yourself, no problem! You can skip the development steps and jump
-straight to using the **Demo Release Version**.
+straight to using the [**Demo Release Version**](https://github.com/likelovewant/ollama-for-amd/wiki/Home/_edit#demo-release-version).
 
 To use the demo, simply replace the `rocblas files` in the `Rocblas Support Section` with those provided in the
 demo release.
@@ -41,7 +41,7 @@ the [MinGW-w64](https://www.mingw-w64.org/) path.（ Thanks ByronLeeeee for this
    ```bash
    git clone https://github.com/ollama/ollama.git
    ```
-or simpley cone this repo.
+or simpley clone this repo.
 
 2. For version before v0.4.0
 **Edit the `gen_windows.ps1` File:**
@@ -63,9 +63,9 @@ For version v0.4.0 and after
    **Example Additional GPUs for This Repo:**
 
   
-  `"gfx803","gfx900", "gfx902","gfx908:xnack-", "gfx90a:xnack+", "gfx90a:xnack-", "gfx940", "gfx941", "gfx942",
+  `"gfx803","gfx900", "gfx902","gfx906:xnack-", "gfx90a:xnack+", "gfx90a:xnack-", 
    "gfx90c:xnack-","gfx1010:xnack-", "gfx1011", "gfx1012:xnack-", "gfx1031", "gfx1032", "gfx1034", "gfx1035", "gfx1036",
-   "gfx1103"`
+   "gfx1103", "gfx1150"`
 
 
 ## **ROCm Support**
@@ -144,7 +144,7 @@ folder. This will work exactly like the official release.
 * **Test Drive Ollama:** If you want to test before building from source, download and install a demo release from
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases).
 * **Replace Files:**  As instructed in the ROCm supprot, replace files in your Ollama program folder with the
-`rocblas.dll` and `rocblas/library` folder from the demo release that matches your GPU architecture.(eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\lib\ollama\,this report will not update regulary ,serve an example only .)
+`rocblas.dll` and `rocblas/library` folder from the demo release that matches your GPU architecture.(eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\lib\ollama\,this repo will not update regulary ,serve an example only .)
 **Try pre-built ROCm libraries:**
     * Some pre-built `rocblas` libraries are available for specific GPUs at:
 [ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
