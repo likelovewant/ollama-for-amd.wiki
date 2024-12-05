@@ -18,15 +18,20 @@ device. Most platforms have this built-in!**.)
 section](https://github.com/likelovewant/ollama-for-amd/issues) .also check out the official ollama issue tracker: ([ollama/issues](https://github.com/ollama/ollama/issues)) for more
 in-depth assistance or get help from similiar issue.If you suspect the issue originates from the Ollama program itself, please hold off on further troubleshooting for now. ollama teams are working on updates to address this problem. Keep an eye out for a new release!"
 
-**Tips** **Compilation Not Required? Try the Demo!**
+> [!TIP] 
+ **Compilation Not Required? Try the Demo!**
 
-If you're not comfortable compiling or build the software yourself, no problem! You can skip the development steps and jump
+If you're not comfortable compiling or build the software yourself, no problem! You can skip the **development** steps and jump
 straight to using the [**Demo Release Version**](https://github.com/likelovewant/ollama-for-amd/wiki/Home/_edit#demo-release-version).
 
 To use the demo, simply replace the `rocblas files` in the `Rocblas Support Section` with those provided in the
 demo release.
 
-## **Development Guide**
+## **Development Guide** 
+（"This guide outlines how the repository builds the program. You don't need to follow these steps unless you're
+interested in customizing the build process. One benefit of following these steps is that the compiled program may
+take up less space, as it will only be optimized for your specific GPU architecture instead of a wide range of
+architectures."). 
 
 
 Follow the guide on [development.md](https://github.com/ollama/ollama/blob/main/docs/development.md#windows) for
@@ -152,18 +157,17 @@ folder. This will work exactly like the official release.
          [ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
     * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
-**Multi gpu Notes:** if your has multi gpu and the arches not on the support lists . please consider build your rocmlibs and olloma as the guide in above .
-
-**Important Notes:**
+**Multi gpu Notes:** if your has multi gpu and the arches not on the support lists . please consider build your rocmlibs and olloma as the guide in [development-guide](https://github.com/likelovewant/ollama-for-amd/wiki/Home/_edit#development-guide) .
 
 
- **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
+>  [!NOTE]
+> **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
+>> **gfx803**  hip memory error fixed by this rocm 5.7 libs  in rocm 5.7 ,while lost it support in hip 6.1.2 . please consider build ollama with rocm5.7 yourself if there is no `ollama-windows-amd64-rocm5.7.7z` package available at release page .  [rocm.gfx803.optic.test.version.7z for rocm5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.5.7/rocm.gfx803.optic.test.version.7z)
 
- **gfx803**  hip memory error fixed by this rocm 5.7 libs  in rocm 5.7 ,while lost it support in hip 6.1.2 . please consider build ollama with rocm5.7 yourself if you want to test it out as only few users need it .  [rocm.gfx803.optic.vega10.logic.hip.sdk.6.1.2.7z](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.1.2/rocm.gfx803.optic.vega10.logic.hip.sdk.6.1.2.7z)
-
- **gfx90c:xnack-( need build ollama with rocm5.7 libs yourself , faild to pass test in rocm 6.1.2 ), gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
-   * Start by trying the pre-built `rocblas` and `library` files for your GPU.
-   * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
+>  [!NOTE]
+>> **gfx90c:xnack-( need build ollama with rocm5.7 libs yourself , faild to pass test in rocm 6.1.2 ), gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
+>   * Start by trying the pre-built `rocblas` and `library` files for your GPU.
+>   * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
 [https://www.computerhope.com/issues/ch000549.htm](https://www.computerhope.com/issues/ch000549.htm).
 
 Update :received feedback gfx803, gfx90c:xnack- can not detacted in Hip SDK 6.1.2. And there is no way to make it running . please consider build ollama from source with Hip SDK 5.7 yourself .the libs for 5.7 available at [HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
