@@ -51,12 +51,12 @@ or simpley clone this repo.
 2. For version before v0.4.0
 **Edit the `gen_windows.ps1` File:**
    * Locate this file:
-[ollama/llm/generate/gen_windows.ps1](https://github.comollama/ollama/blob/main/llm/generate/gen_windows.ps1)
+[ollama/llm/generate/gen_windows.ps1](https://github.com/ollama/ollama/blob/main/llm/generate/gen_windows.ps1)
 
 For version v0.4.0 and after 
 **Edit the `Makefile.rocm` File:**
    * Locate this file:
-[ollama/llama/make/Makefile.rocm](https://github.com/ollama/ollama/blob/main/llama/make/Makefile.rocm)
+[ollama/make/Makefile.rocm](https://github.com/ollama/ollama/blob/main/make/Makefile.rocm)
 
    * Add your GPU model to the existing list at line 8. Here's an example of the official supported list:
 
@@ -65,13 +65,15 @@ For version v0.4.0 and after
    ```
 
    * Add your desired GPU models to this list (see examples in the original text).
-   **Example Additional GPUs for This Repo:**
+   **Example Additional GPUs for This Repo:**（[AMD-GPU-Arches-lists-Info](https://github.com/likelovewant/ollama-for-amd/wiki/AMD-GPU-Arches-lists-Info))
 
   
   `"gfx803","gfx900", "gfx902","gfx906:xnack-", "gfx90a:xnack+", "gfx90a:xnack-", 
    "gfx90c:xnack-","gfx1010:xnack-", "gfx1011", "gfx1012:xnack-", "gfx1031", "gfx1032", "gfx1034", "gfx1035", "gfx1036",
    "gfx1103", "gfx1150"`
-
+> [!TIP]    
+ To streamline builds and reduce file size, focus on including only your target architectures in support lists.
+ Removing extraneous entries can significantly improve build speed and final build size. eg only keep `gfx1032` in the lists then the final file will only support `gfx1032` 
 
 ## **ROCm Support**
 
@@ -195,3 +197,23 @@ you. Download updates manually from this release page:
 1. make sure get the latest drivers.and replace the files match your gpu.
 2. some proven solutions as shows in [8#](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues/8#issuecomment-2344082165),[14#](https://github.com/likelovewant/ollama-for-amd/issues/14#issuecomment-2345362887),[18#](https://github.com/likelovewant/ollama-for-amd/issues/18#issue-2523775461),by mannuly move the all the `.dll` files  in `Ollama\lib\ollama` and `rocblas` folder into `Ollama\lib\ollama\runners\rocm_v6.1`. 
 
+**Troubleshooting AMD GPU Support in Linux**
+
+For users who prefer a hands-on approach, setting environment variables like `HSA_OVERRIDE_GFX_VERSION=9.0.0` or `9.0.6`, `10.1.0`, `10.3.0`, `11.0.0` can enable GPU support on Linux systems.
+
+However, some users may encounter issues such as:
+
+* `"amdgpu too old gfx%d%x%x"`
+* `"unsupported Radeon iGPU detected skipping"`
+* `"unable to verify rocm library: %w", err)`
+
+These errors due to incompatibility between the installed AMDGPU drivers and rocm supports issue.  To
+potentially resolve these issues, consider modifying the `discover/amd_linux.go` file within your ollama
+directory if the `HSA_OVERRIDE_GFX_VERSION`not works for you.
+
+**Caution:** Editing this file can have unintended consequences. It's recommended to back up the original file
+before making any changes.
+
+Specifically, focus on lines 295 to 320 and **either delete or edit the relevant content**. The exact
+modifications required will depend on your specific hardware and driver version.  Refer to online forums and
+documentation for guidance on tailoring these edits for your situation.
