@@ -72,8 +72,10 @@ For version v0.4.0 and after
    "gfx90c:xnack-","gfx1010:xnack-", "gfx1011", "gfx1012:xnack-", "gfx1031", "gfx1032", "gfx1034", "gfx1035", "gfx1036",
    "gfx1103", "gfx1150"`
 > [!TIP]    
- To streamline builds and reduce file size, focus on including only your target architectures in support lists.
- Removing extraneous entries can significantly improve build speed and final build size. eg only keep `gfx1032` in the lists then the final file will only support `gfx1032` 
+ To optimize builds and reduce file size,
+focus on including only your target architectures in support lists. Removing unnecessary entries can significantly
+improve build speed and final file size. For instance, if you only support 'gfx1032', keeping it as the sole entry
+will result in a lean build focused solely on that architecture. 
 
 ## **ROCm Support**
 
@@ -118,9 +120,7 @@ page](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues) f
 
 ## Building the ollama.exe:**
 ```
-$env:CGO_ENABLED="1"
-make -j 8
-go build .
+make -j 5
 ```
 After build.
 
@@ -140,7 +140,6 @@ Finally, in a separate shell, run a model(eg):
 [https://jrsoftware.org/isinfo.php](https://jrsoftware.org/isinfo.php).
 *  **Run PowerShell Script:** In the top directory of the Ollama repository, run this PowerShell script:
    ```
-   $env:CGO_ENABLED="1"
    powershell -ExecutionPolicy Bypass -File .\scripts\build_windows.ps1
    ```
 * **The Installer:**  After the build is complete, you'll find the `OllamaSetup.exe` installer in the `dist`
@@ -151,26 +150,31 @@ folder. This will work exactly like the official release.
 * **Test Drive Ollama:** If you want to test before building from source, download and install a demo release from
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases).
 * **Replace Files:**  As instructed in the ROCm supprot, replace files in your Ollama program folder with the
-`rocblas.dll` and `rocblas/library` folder from the demo release that matches your GPU architecture.(eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\lib\ollama\,this repo will not update regulary ,serve an example only .)
+`rocblas.dll` and `rocblas/library` folder from the demo release that matches your GPU architecture.(eg. the file in （`C:\Users\usrname\AppData\Local\Programs\Ollama\lib\ollama\)
+
+This repository serves as an example, and won't be regularly updated.
+
 **Try pre-built ROCm libraries:**
-    * Some pre-built `rocblas` libraries are available for specific GPUs at:
+* Some pre-built `rocblas` libraries are available for specific GPUs at:
+
 [ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
 
-         [ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
-    * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
+[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+* Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
 **Multi gpu Notes:** if your has multi gpu and the arches not on the support lists . please consider build your rocmlibs and olloma as the guide in [development-guide](https://github.com/likelovewant/ollama-for-amd/wiki/Home/_edit#development-guide) .
 
 
 >  [!NOTE]
 > **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
->> **gfx803**  hip memory error fixed by this rocm 5.7 libs  in rocm 5.7 ,while lost it support in hip 6.1.2 . please consider build ollama with rocm5.7 yourself if there is no `ollama-windows-amd64-rocm5.7.7z` package available at release page .  [rocm.gfx803.optic.test.version.7z for rocm5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.5.7/rocm.gfx803.optic.test.version.7z)
+>>**gfx803**  hip memory error fixed by this rocm 5.7 libs  in rocm 5.7 ,while lost it support in hip 6.1.2 . please consider build ollama with rocm5.7 yourself if there is no `ollama-windows-amd64-rocm5.7.7z` package available at release page .  [rocm.gfx803.optic.test.version.7z for rocm5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.5.7/rocm.gfx803.optic.test.version.7z)
 
->  [!NOTE]
->> **gfx90c:xnack-( need build ollama with rocm5.7 libs yourself , faild to pass test in rocm 6.1.2 ), gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
->   * Start by trying the pre-built `rocblas` and `library` files for your GPU.
->   * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
-[https://www.computerhope.com/issues/ch000549.htm](https://www.computerhope.com/issues/ch000549.htm).
+***
+
+ **gfx90c:xnack-( need build ollama with rocm5.7 libs yourself , faild to pass test in rocm 6.1.2 ), gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
+  * Start by trying the pre-built `rocblas` and `library` files for your GPU.
+ * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
+ [https://www.computerhope.com/issues/ch000549.htm](https://www.computerhope.com/issues/ch000549.htm).
 
 Update :received feedback gfx803, gfx90c:xnack- can not detacted in Hip SDK 6.1.2. And there is no way to make it running . please consider build ollama from source with Hip SDK 5.7 yourself .the libs for 5.7 available at [HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
 
