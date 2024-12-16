@@ -10,7 +10,7 @@ AMD GPU Arches lists
 | gfx908     | dGPU, sramecc, xnack | AMD Instinct MI100 Accelerator |
 | gfx909     | APU, xnack     | AMD Raven 2 |
 | gfx90a     | dGPU, sramecc, xnack | AMD Instinct MI210 Accelerator, AMD Instinct MI250 Accelerator, AMD Instinct MI250X Accelerator |
-| gfx90c     | APU, xnack     | Ryzen 7 4700G, Ryzen 7 4700GE, Ryzen 5 4600G, Ryzen 5 4600GE, Ryzen 3 4300G, Ryzen 3 4300GE, Ryzen Pro 4000G, Ryzen 7 Pro 4700G, Ryzen 7 Pro 4750GE |
+| gfx90c     | APU, xnack,xnack-    | AMD Ryzen 7 4800H Ryzen 7 4700G, Ryzen 7 4700GE, Ryzen 5 4600G, Ryzen 5 4600GE, Ryzen 3 4300G, Ryzen 3 4300GE, Ryzen Pro 4000G, Ryzen 7 Pro 4700G, Ryzen 7 Pro 4750GE |
 | gfx940     | APU, sramecc, xnack | AMD Radeon Instinct MI300, AMD Radeon Instinct MI300X, AMD Instinct MI300A, AMD Radeon Instinct MI325X |
 | gfx1010    | dGPU, xnack    | Radeon RX 5700, Radeon RX 5700 XT, Radeon Pro 5600 XT, Radeon Pro 5600M |
 | gfx1011    | dGPU, xnack    | Radeon Pro V520 |
