@@ -68,7 +68,7 @@ For version v0.4.0 and after
    **Example Additional GPUs for This Repo:**（[AMD-GPU-Arches-lists-Info](https://github.com/likelovewant/ollama-for-amd/wiki/AMD-GPU-Arches-lists-Info))
 
   
-  `"gfx803","gfx900", "gfx902","gfx906:xnack-", "gfx90a:xnack+", "gfx90a:xnack-", 
+  `"gfx803","gfx900:xnack-", "gfx902","gfx906:xnack-",
    "gfx90c:xnack-","gfx1010:xnack-", "gfx1011", "gfx1012:xnack-", "gfx1031", "gfx1032", "gfx1034", "gfx1035", "gfx1036",
    "gfx1103", "gfx1150"`
 > [!TIP]    
