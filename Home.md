@@ -120,8 +120,10 @@ page](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues) f
 
 ## Building the ollama.exe:**
 ```
-make -j 5
+make -j 9
 ```
+Throughout the examples below `-j 9` is suggested for 9 parallel jobs to speed up the build. You can adjust the job count based on your CPU Core count to reduce build times.
+
 After build.
 
 you can start the server in your `Ollama `directory:
