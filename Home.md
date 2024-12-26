@@ -61,11 +61,11 @@ For version v0.4.0 and after
    * Add your GPU model to the existing list at line 8. Here's an example of the official supported list:
 
    ```
-  "HIP_ARCHS_COMMON := gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030 gfx1100 gfx1101 gfx1102
+  HIP_ARCHS_COMMON := gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030 gfx1100 gfx1101 gfx1102
    ```
 
    * Add your desired GPU models to this list (see examples in the original text).
-   **Example Additional GPUs for This Repo:**（[AMD-GPU-Arches-lists-Info](https://github.com/likelovewant/ollama-for-amd/wiki/AMD-GPU-Arches-lists-Info))
+   **Example Additional GPUs for This Repo:**（[AMD-GPU-Arches-lists-Info](https://github.com/likelovewant/ollama-for-amd/wiki/AMD-GPU-Arches-lists-Info)) or get info from [techpowerup.com ](https://www.techpowerup.com/gpu-specs/)
 
   
   `"gfx803","gfx900:xnack-", "gfx902","gfx906:xnack-",
@@ -74,14 +74,14 @@ For version v0.4.0 and after
 > [!TIP]    
  To optimize builds and reduce file size,
 focus on including only your target architectures in support lists. Removing unnecessary entries can significantly
-improve build speed and final file size. For instance, if you only support 'gfx1032', keeping it as the sole entry
-will result in a lean build focused solely on that architecture. 
+improve build speed and final file size. For instance, if you only support `gfx1032`, keeping it as the sole entry
+`HIP_ARCHS_COMMON := gfx1032` will result in a lean build focused solely on that architecture. 
 
 ## **ROCm Support**
 
 * Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2/HIP SDK 5.7.1 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
-* **Important( this is optional due to the update of upstream ,simply skip this steps unless your build won't works for your old arches ( eg, gfx803 ,gfx90c)):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the `amdhip64_6.dll` to `amdhip64.dll` in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
+* **Important( this is optional due to the update of upstream ,simply skip this steps unless your build won't works for your old arches ( eg, gfx803 ,gfx90c,...):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the `amdhip64_6.dll` to `amdhip64.dll` in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
 
 **Official AMD ROCm Supported GPUs:**
 You can find a complete list of officially supported GPUs here:
@@ -169,16 +169,18 @@ This repository serves as an example, and won't be regularly updated.
 
 >  [!NOTE]
 > **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
->>**gfx803**  hip memory error fixed by this rocm 5.7 libs  in rocm 5.7 ,while lost it support in hip 6.1.2 . please consider build ollama with rocm5.7 yourself if there is no `ollama-windows-amd64-rocm5.7.7z` package available at release page .  [rocm.gfx803.optic.test.version.7z for rocm5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.5.7/rocm.gfx803.optic.test.version.7z)
+
+
+>>**gfx803**  hip memory error fixed by this rocm 5.7 libs[rocm.gfx803.optic.test.version.7z for rocm5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.5.7/rocm.gfx803.optic.test.version.7z)  in rocm 5.7 ,received feedback for gfx900 series ( gfx803;gfx900:xnack,gfx90c:xnack-...) can not detacted in Hip SDK 6.1.2 and forward . please consider build ollama with rocm5.7 yourself if there is no `ollama-windows-amd64-rocm5.7.7z` package available at release page .the ROCmlibs for 5.7 available at [HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
 
 ***
 
- **gfx90c:xnack-( need build ollama with rocm5.7 libs yourself , faild to pass test in rocm 6.1.2 ), gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
+ **gfx90c:xnack-, gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
   * Start by trying the pre-built `rocblas` and `library` files for your GPU.
  * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
  [https://www.computerhope.com/issues/ch000549.htm](https://www.computerhope.com/issues/ch000549.htm).
 
-Update :received feedback gfx803, gfx90c:xnack- can not detacted in Hip SDK 6.1.2. And there is no way to make it running . please consider build ollama from source with Hip SDK 5.7 yourself .the libs for 5.7 available at [HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+
 
 * **Running Your Models:** After setting up ROCm and Ollama, run your models in a separate shell using the
 command: `./ollama run [model name]`, replacing "[model name]" with the actual name of your model.
@@ -205,7 +207,7 @@ you. Download updates manually from this release page:
 
 **Troubleshooting AMD GPU Support in Linux**
 
-For users who prefer a hands-on approach, setting environment variables like `HSA_OVERRIDE_GFX_VERSION=9.0.0` or `9.0.6`, `10.1.0`, `10.3.0`, `11.0.0` can enable GPU support on Linux systems.
+For users who prefer a self-build approach rather than use ollama official release, setting environment variables like `HSA_OVERRIDE_GFX_VERSION=9.0.0` or `9.0.6`, `10.1.0`, `10.3.0`, `11.0.0` can enable GPU support on Linux systems.
 
 However, some users may encounter issues such as:
 
