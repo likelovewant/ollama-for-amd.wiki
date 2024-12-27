@@ -199,15 +199,41 @@ you. Download updates manually from this release page:
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases)
 
 * **or update** via [Ollama-For-AMD-Installer](https://github.com/ByronLeeeee/Ollama-For-AMD-Installer) created by [ByronLeeeee](https://github.com/likelovewant/ollama-for-amd/issues/21), a simply click will do the update and replace libs process .
-## **Trouble shootings:**
+## **Trouble shootings on Windows:**
 **`error 0xc0000005`**
 ` ` 
 1. make sure get the latest drivers.and replace the files match your gpu.
 2. some proven solutions as shows in [8#](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues/8#issuecomment-2344082165),[14#](https://github.com/likelovewant/ollama-for-amd/issues/14#issuecomment-2345362887),[18#](https://github.com/likelovewant/ollama-for-amd/issues/18#issue-2523775461),by mannuly move the all the `.dll` files  in `Ollama\lib\ollama` and `rocblas` folder into `Ollama\lib\ollama\runners\rocm_v6.1`. 
 
-**Troubleshooting AMD GPU Support in Linux**
+**`No GPU detected`**
 
-For users who prefer a self-build approach rather than use ollama official release, setting environment variables like `HSA_OVERRIDE_GFX_VERSION=9.0.0` or `9.0.6`, `10.1.0`, `10.3.0`, `11.0.0` can enable GPU support on Linux systems.
+`evel=INFO source=gpu.go:386 msg="no compatible GPUs were discovered`
+
+install [HIPSDK](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) , add `hipinfo` in `path` , ie, `rocm/bin` in the `path`,refer to[ hipinfo#](https://github.com/likelovewant/ollama-for-amd/issues/30#issuecomment-2472004916), that's usually happens in ROCm5.7 package or Release.
+
+
+## **Troubleshooting AMD GPU Support in Linux:**
+
+For users who prefer a self-build approach or use ollama official release on unsupported arches, setting environment variables like `HSA_OVERRIDE_GFX_VERSION=9.0.0` or `9.0.6`, `10.1.0`, `10.3.0`, `11.0.0` can enable GPU support on Linux systems.
+Configuring Environment Variables
+
+Setting on Linux
+For Linux, set variables using systemd:
+1, Edit your systemd service:
+```
+sudo systemctl edit ollama.service
+```
+2, Add the following line under the
+[Service]
+```
+Environment="HSA_OVERRIDE_GFX_VERSION=10.3.0"
+```
+3, Reload the service and restart:
+
+```bash
+$ sudo systemctl daemon-reload
+$ sudo systemctl restart ollama.service
+```
 
 However, some users may encounter issues such as:
 
