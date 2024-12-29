@@ -68,9 +68,7 @@ For version v0.4.0 and after
    **Example Additional GPUs for This Repo:**（[AMD-GPU-Arches-lists-Info](https://github.com/likelovewant/ollama-for-amd/wiki/AMD-GPU-Arches-lists-Info)) or get info from [techpowerup.com ](https://www.techpowerup.com/gpu-specs/)
 
   
-  `"gfx803","gfx900:xnack-", "gfx902","gfx906:xnack-",
-   "gfx90c:xnack-","gfx1010:xnack-", "gfx1011", "gfx1012:xnack-", "gfx1031", "gfx1032", "gfx1034", "gfx1035", "gfx1036",
-   "gfx1103", "gfx1150"`
+  `"gfx803"(rocm5),"gfx900:xnack-"(rocm5), "gfx902" (rocm5),"gfx90c:xnack-"(rocm5),//"gfx906:xnack-","gfx1010:xnack-", "gfx1011", "gfx1012:xnack-", "gfx1031", "gfx1032", "gfx1034", "gfx1035", "gfx1036","gfx1103", "gfx1150"`
 > [!TIP]    
  To optimize builds and reduce file size,
 focus on including only your target architectures in support lists. Removing unnecessary entries can significantly
@@ -211,6 +209,22 @@ you. Download updates manually from this release page:
 
 install [HIPSDK](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) , add `hipinfo` in `path` , ie, `rocm/bin` in the `path`,refer to[ hipinfo#](https://github.com/likelovewant/ollama-for-amd/issues/30#issuecomment-2472004916), that's usually happens in ROCm5.7 package or Release.
 
+**`Hide Nvida GPU detected`**
+
+`CUDA_VISIBLE_DEVICES=-1,0,1,2...` 
+can be get info by run `nvidia-smi -L`
+
+**`Hide AMD GPU detected`**
+
+`HIP_VISIBLE_DEVICES=-1,0,1,2...` 
+can be get info by run `hipinfo`
+
+**`Multiple AMD GPU OVERRIDE`**
+Have mulitiple `OVERRIDE_GFX_VERSION` 
+can add extra tag 0,1 behidn `version`
+
+`HSA_OVERRIDE_GFX_VERSION_0=10.3.0` 
+`HSA_OVERRIDE_GFX_VERSION_1=11.0.0`
 
 ## **Troubleshooting AMD GPU Support in Linux:**
 
@@ -228,6 +242,12 @@ sudo systemctl edit ollama.service
 ```
 Environment="HSA_OVERRIDE_GFX_VERSION=10.3.0"
 ```
+
+Have mulitiple GPUs ,can add extra tag 0,1 behidn `version`
+
+`HSA_OVERRIDE_GFX_VERSION_0=10.3.0` 
+`HSA_OVERRIDE_GFX_VERSION_1=11.0.0`
+
 3, Reload the service and restart:
 
 ```bash
