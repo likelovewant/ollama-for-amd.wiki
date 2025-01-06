@@ -172,12 +172,13 @@ This repository serves as an example, and won't be regularly updated.
 >>**gfx803**  hip memory error fixed by this rocm 5.7 libs[rocm.gfx803.optic.test.version.7z for rocm5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.5.7/rocm.gfx803.optic.test.version.7z)  in rocm 5.7 ,received feedback for gfx900 series ( gfx803;gfx900:xnack,gfx90c:xnack-...) can not detacted in Hip SDK 6.1.2 and forward . please consider build ollama with rocm5.7 yourself if there is no `ollama-windows-amd64-rocm5.7.7z` package available at release page .the ROCmlibs for 5.7 available at [HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
 
 ***
-
+>  [!NOTE]
+> "The `HSA_OVERRIDE_GFX_VERSION` approach no longer works."
  **gfx90c:xnack-, gfx1010:xnack-, gfx1012：xnack- and Similar Architectures:**
   * Start by trying the pre-built `rocblas` and `library` files for your GPU.
- * If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
+ *If you encounter issues, try setting the environment variable `HSA_OVERRIDE_GFX_VERSION=9.0.12`（for gfx90c），`HSA_OVERRIDE_GFX_VERSION=10.1.2`（ gfx1012） . Refer to the Windows documentation for guidance on setting environment variables:
  [https://www.computerhope.com/issues/ch000549.htm](https://www.computerhope.com/issues/ch000549.htm).
-
+ 
 
 
 * **Running Your Models:** After setting up ROCm and Ollama, run your models in a separate shell using the
