@@ -81,7 +81,7 @@ improve build speed and final file size. For instance, if you only support `gfx1
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
 * **Important( this is optional due to the update of upstream ,simply skip this steps unless your build won't works for your old arches ( eg, gfx803 ,gfx90c,...):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the `amdhip64_6.dll` to `amdhip64.dll` in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
 
-* **(optional for some undetected device in self-build, eg, gfx90c or gfx90c:xnack-):** Enable `HSA_OVERRIDE_GFX_VERSION` ,Important edit [discover](https://github.com/likelovewant/ollama-for-amd/tree/main/discover)
+* **(optional for some undetected device in self-build, eg, gfx90c or gfx90c:xnack- (Most cases, you may try use upstream llama.cpp build with vulkan rather than ollama ):** Enable `HSA_OVERRIDE_GFX_VERSION` ,Important edit [discover](https://github.com/likelovewant/ollama-for-amd/tree/main/discover)
 /amd_windows.go line 138 - line 144
 
 ```
@@ -134,6 +134,7 @@ want to learn how. (Examples:gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030
 1. **Install HIP SDK:** This will create a `C:\Program Files\AMD\ROCm\6.1\bin` folder.
 2. **Place `rocblas.dll` in the `C:\Program Files\AMD\ROCm\6.1\bin` folder.** Replace any existing `rocblas.dll`.
 3. **Replace `library` within `rocblas\library`:** This ensures your code uses the correct library files.
+4. **Add `bin` in the PATH:** eg , C:\Program Files\AMD\ROCm\6.1\bin\ to `Path`( systeme envrimental , PATH , most people forgot this)
 
 (change the path to 5.7 if you want to work on HIP 5.7 )
 
