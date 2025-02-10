@@ -50,20 +50,13 @@ the [MinGW-w64](https://www.mingw-w64.org/) path.（ Thanks ByronLeeeee for this
    ```
 or simpley clone this repo.
 
-2. For version before v0.4.0
-**Edit the `gen_windows.ps1` File:**
-   * Locate this file:
-[ollama/llm/generate/gen_windows.ps1](https://github.com/ollama/ollama/blob/main/llm/generate/gen_windows.ps1)
+2. **Edit the `CMakePresets.json` File:**
+* Locate this file:[CMakePresets.json](https://github.com/ollama/ollama/blob/main/CMakePresets.json)
 
-For version v0.4.0 and after 
-**Edit the `Makefile.rocm` File:**
-   * Locate this file:
-[ollama/make/Makefile.rocm](https://github.com/ollama/ollama/blob/main/make/Makefile.rocm)
-
-   * Add your GPU model to the existing list at line 8. Here's an example of the official supported list:
+   * Add your GPU model to the existing list at line 59. Here's an example of the official supported list:
 
    ```
-  HIP_ARCHS_COMMON := gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030 gfx1100 gfx1101 gfx1102
+  "AMDGPU_TARGETS": "gfx900;gfx940;gfx941;gfx942;gfx1010;gfx1012;gfx1030;gfx1100;gfx1101;gfx1102;gfx906:xnack-;gfx908:xnack-;gfx90a:xnack+;gfx90a:xnack-"
    ```
 
    * Add your desired GPU models to this list (see examples in the original text).
@@ -71,11 +64,30 @@ For version v0.4.0 and after
 
   
   `"gfx803"(rocm5),"gfx900:xnack-"(rocm5), "gfx902" (rocm5),"gfx90c:xnack-"(rocm5,only available at self-build),//"gfx906:xnack-","gfx1010:xnack-", "gfx1011", "gfx1012:xnack-", "gfx1031", "gfx1032", "gfx1034", "gfx1035", "gfx1036","gfx1103", "gfx1150"`
-> [!TIP]    
- To optimize builds and reduce file size,
-focus on including only your target architectures in support lists. Removing unnecessary entries can significantly
-improve build speed and final file size. For instance, if you only support `gfx1032`, keeping it as the sole entry
-`HIP_ARCHS_COMMON := gfx1032` will result in a lean build focused solely on that architecture. 
+
+while also need to edit `CMakeLists.txt` in line 99
+
+official support lists .
+```
+list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(900|94[012]|101[02]|1030|110[012])$")
+```
+meaning :
+gfx900 gfx940、gfx941、gfx942 gfx1010、gfx1012 gfx1030 gfx1100、gfx1101、gfx1102
+
+update list on this repo 
+
+```
+list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(803|900(:xnack-)|902|90c(:xnack-)|1010(:xnack-)|1011|1012(:xnack-)|103[0-6]|110[0-3]|1150)$")
+
+```
+What does the `REGEX` means 
+^： start 
+gfx：AMD GPU arch prefix.
+(803|900(:xnack-)|902|906(:xnack-)|90c(:xnack-)|1010(:xnack-)|1011|1012(:xnack-)|103[0-6]|110[0-3]|1150)：arch below：
+803：gfx803 900(:xnack-)：gfx900:xnack- 902：gfx902 906(:xnack-)：gfx906:xnack- 90c(:xnack-)：gfx90c:xnack-
+1010(:xnack-)：gfx1010:xnack- 1011：gfx1011 1012(:xnack-)：gfx1012:xnack- 103[0-6]：gfx1030 to gfx1036
+110[0-3]：gfx1100 to gfx1103 1150：gfx1150
+$：the end.
 
 ## **ROCm Support**
 
@@ -123,15 +135,27 @@ page](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues) f
 
 ## Building the ollama.exe:**
 ```
-make -j 9
+cmake -B build -GNinja -DAMDGPU_TARGETS="gfx803;gfx900:xnack-;gfx902;gfx906:xnack-;gfx90c:xnack-;gfx1010:xnack-;gfx1011;gfx1012:xnack-;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150"
 ```
-Throughout the examples below `-j 9` is suggested for 9 parallel jobs to speed up the build. You can adjust the job count based on your CPU Core count to reduce build times.
+Then run 
+```
+cmake --build build --config Release
+
+```
+or 
+
+```
+ninja -C build
+
+```
+Throughout the examples  `DAMDGPU_TARGETS` is fully arches,to speed up the build. You can build with your need arches to reduce build times.
+eg, `DAMDGPU_TARGETS="gfx1031;"`
 
 After build.
 
 you can start the server in your `Ollama `directory:
 ```
-./ollama serve
+go run . serve
 ```
 Finally, in a separate shell, run a model(eg):
 ```
