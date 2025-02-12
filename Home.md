@@ -27,9 +27,8 @@ straight to using the [**Demo Release Version**](https://github.com/likelovewant
 To use the demo, simply replace the `rocblas files` in the `Rocblas Support Section` with those provided in the
 demo release.
 
-## **Development Guide(use v0.5.4 instread . The build process is updating ,it's broken now as the new build fail to pass the test on local machine
-
- ** 
+## **Development Guide ** 
+（currently some arches only supported rocm5.7 has broken , use demo release v0.5.4 rocm5 v2 instead)
 （"This guide outlines how the repository builds the program. You don't need to follow these steps unless you're
 interested in customizing the build process. One benefit of following these steps is that the compiled program may
 take up less space, as it will only be optimized for your specific GPU architecture instead of a wide range of
@@ -80,14 +79,11 @@ update list on this repo
 list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(803|900(:xnack-)|902|90c(:xnack-)|1010(:xnack-)|1011|1012(:xnack-)|103[0-6]|110[0-3]|1150)$")
 
 ```
-What does the `REGEX` means 
-^： start 
-gfx：AMD GPU arch prefix.
-(803|900(:xnack-)|902|906(:xnack-)|90c(:xnack-)|1010(:xnack-)|1011|1012(:xnack-)|103[0-6]|110[0-3]|1150)：arch below：
-803：gfx803 900(:xnack-)：gfx900:xnack- 902：gfx902 906(:xnack-)：gfx906:xnack- 90c(:xnack-)：gfx90c:xnack-
-1010(:xnack-)：gfx1010:xnack- 1011：gfx1011 1012(:xnack-)：gfx1012:xnack- 103[0-6]：gfx1030 to gfx1036
-110[0-3]：gfx1100 to gfx1103 1150：gfx1150
-$：the end.
+ `REGEX` arch below：
+803：gfx803 ；900(:xnack-)：gfx900:xnack-； 902：gfx902； 906(:xnack-)：gfx906:xnack-； 90c(:xnack-)：gfx90c:xnack-；
+1010(:xnack-)：gfx1010:xnack-； 1011：gfx1011； 1012(:xnack-)：gfx1012:xnack-； 103[0-6]：gfx1030 to gfx1036；
+110[0-3]：gfx1100 to gfx1103； 1150：gfx1150；
+
 
 ## **ROCm Support**
 
