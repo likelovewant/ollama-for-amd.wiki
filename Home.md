@@ -75,7 +75,6 @@ update list on this repo
 
 ```
 list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(803|900(:xnack-)|902|90c(:xnack-)|1010(:xnack-)|1011|1012(:xnack-)|103[0-6]|110[0-3]|1150)$")
-
 ```
  `REGEX` arch below：
 803：gfx803 ；900(:xnack-)：gfx900:xnack-； 902：gfx902； 906(:xnack-)：gfx906:xnack-； 90c(:xnack-)：gfx90c:xnack-；
@@ -134,13 +133,11 @@ cmake -B build -GNinja -DAMDGPU_TARGETS="gfx803;gfx900:xnack-;gfx902;gfx906:xnac
 Then run 
 ```
 cmake --build build --config Release
-
 ```
 or 
 
 ```
 ninja -C build
-
 ```
 Throughout the examples  `DAMDGPU_TARGETS` is fully arches,to speed up the build. You can build with your need arches to reduce build times.
 eg, `DAMDGPU_TARGETS="gfx1031;"`
