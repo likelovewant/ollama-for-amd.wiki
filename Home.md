@@ -22,7 +22,7 @@ in-depth assistance or get help from similiar issue.If you suspect the issue ori
  **Compilation Not Required? Try the Demo!**
 
 If you're not comfortable compiling or build the software yourself, no problem! You can skip the **development** steps and jump
-straight to using the [**Demo Release Version**](https://github.com/likelovewant/ollama-for-amd/wiki#demo-release-version).
+straight to using the [** Step 7 ,Demo Release Version**](https://github.com/likelovewant/ollama-for-amd/wiki#demo-release-version).
 
 To use the demo, simply replace the `rocblas files` in the `Rocblas Support Section` with those provided in the
 demo release.
@@ -34,12 +34,14 @@ interested in customizing the build process. One benefit of following these step
 take up less space, as it will only be optimized for your specific GPU architecture instead of a wide range of
 architectures."). 
 
+## 1, Prepare Development Enviroment
 
 Follow the guide on [development.md](https://github.com/ollama/ollama/blob/main/docs/development.md#windows) for
 Windows development setup.
 
 
 ## **Downloading & Editing**
+## 2, Prepare Scripts
 
 1. **Clone the Ollama Repository:**
    ```bash
@@ -76,14 +78,12 @@ update list on this repo
 ```
 list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(803|900(:xnack-)|902|90c(:xnack-)|1010(:xnack-)|1011|1012(:xnack-)|103[0-6]|110[0-3]|1150)$")
 ```
- `REGEX` arch below：
-803：gfx803 ；900(:xnack-)：gfx900:xnack-； 902：gfx902； 906(:xnack-)：gfx906:xnack-； 90c(:xnack-)：gfx90c:xnack-；
-1010(:xnack-)：gfx1010:xnack-； 1011：gfx1011； 1012(:xnack-)：gfx1012:xnack-； 103[0-6]：gfx1030 to gfx1036；
-110[0-3]：gfx1100 to gfx1103； 1150：gfx1150；
+ meaning ：gfx803 ；gfx900:xnack-；gfx902；gfx906:xnack-；gfx90c:xnack-；gfx1010:xnack-； gfx1011；gfx1012:xnack-；gfx1030 to gfx1036；
+gfx1100 to gfx1103； 1150：gfx1150；
 
 
 ## **ROCm Support**
-
+## 3, Prepare ROCm
 * Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2/HIP SDK 5.7.1 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
 * **Important( only need when you build with rocm5.7, skip this steps if your drivers can correct detected for your old arches ( eg, gfx803 ,gfx90c,...):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the `amdhip64_6.dll` to `amdhip64.dll` in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
@@ -140,7 +140,7 @@ Files\AMD\ROCm\5.7\lib\clang`.
 * If you encounter issues or need assistance in rocblas and library, please leave a message on the project's [issues
 page](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues) for community support.
 
-## Building the ollama.exe:**
+## 4 , Building the ollama.exe:**
 ```
 cmake -B build -GNinja -DAMDGPU_TARGETS="gfx803;gfx900:xnack-;gfx902;gfx906:xnack-;gfx90c:xnack-;gfx1010:xnack-;gfx1011;gfx1012:xnack-;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150"
 ```
@@ -172,6 +172,7 @@ cmake --build build --config Release -j 8
 
 After build.
 
+## 5, Start Server
 you can start the server in your `Ollama `directory:
 ```
 go run . serve
@@ -182,7 +183,7 @@ Finally, in a separate shell, run a model(eg):
 ```
 
 
-## Building the Installer:**
+## 6, Building the Installer:**
 
 * **Install Inno Setup:** To build an installer for Ollama, you'll need to install Inno Setup:
 [https://jrsoftware.org/isinfo.php](https://jrsoftware.org/isinfo.php).
@@ -193,7 +194,7 @@ Finally, in a separate shell, run a model(eg):
 * **The Installer:**  After the build is complete, you'll find the `OllamaSetup.exe` installer in the `dist`
 folder. This will work exactly like the official release.
 
-## **Demo Release Version:**
+## 7, **Demo Release Version:**
 
 * **Test Drive Ollama:** If you want to test before building from source, download and install a demo release from
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases).
