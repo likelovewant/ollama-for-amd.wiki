@@ -28,7 +28,7 @@ To use the demo, simply replace the `rocblas files` in the `Rocblas Support Sect
 demo release.
 
 ## **Development Guide ** 
-（currently some arches only supported rocm5.7 has broken , use demo release v0.5.4 rocm5 v2 instead)
+
 （"This guide outlines how the repository builds the program. You don't need to follow these steps unless you're
 interested in customizing the build process. One benefit of following these steps is that the compiled program may
 take up less space, as it will only be optimized for your specific GPU architecture instead of a wide range of
@@ -86,9 +86,9 @@ list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(803|900(:xnack-)|902|90c(:xnack-)
 
 * Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2/HIP SDK 5.7.1 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
-* **Important( this is optional due to the update of upstream ,simply skip this steps unless your build won't works for your old arches ( eg, gfx803 ,gfx90c,...):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the `amdhip64_6.dll` to `amdhip64.dll` in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
+* **Important( only need when you build with rocm5.7, skip this steps if your drivers can correct detected for your old arches ( eg, gfx803 ,gfx90c,...):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the `amdhip64_6.dll` to `amdhip64.dll` in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
 
-* **Enable [HSA_OVERRIDE_GFX_VERSION](https://github.com/likelovewant/ollama-for-amd/wiki/Enable-HSA_OVERRIDE_GFX_VERSION-in-CODE) edits，optional for some undetected device in self-build, eg, gfx90c or gfx90c:xnack-:**  ,
+* **Enable [HSA_OVERRIDE_GFX_VERSION](https://github.com/likelovewant/ollama-for-amd/wiki/Enable-HSA_OVERRIDE_GFX_VERSION-in-CODE) edits，optional for some undetected device in self-build, eg, gfx90c or gfx90c:xnack-:**  , More refer to [Previous-Ollama-Build-Steps]( https://github.com/likelovewant/ollama-for-amd/wiki/Previous-Ollama-Build-Steps)
 
 **Official AMD ROCm Supported GPUs:**
 You can find a complete list of officially supported GPUs here:
@@ -104,7 +104,21 @@ want to learn how. (Examples:gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030
 [ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
 
 [ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+
+>  [!NOTE]
+> * **ROCm 5.7 Compatibility Issue:** The latest `llama.cpp` upstream version has broken support for ROCm 5.7 during
+local testing.
+
+> * **Temporary Workaround:** There is a workaround to fix this issue. by copying the following files from
+ROCm 6.1 (or any other llvm with clang) (located at `C:\Program Files\AMD\ROCm\6.1\bin`) to ROCm 5.7 (located at `C:\Program
+Files\AMD\ROCm\5.7\bin`):
+
+    * `clang.exe` `clang++.exe` `clang-cl.exe`  `clang-format.exe` `clang-offload-bundler.exe`
+
+   Additionally, copy the entire directory " 19" from `C:\Program Files\AMD\ROCm\6.1\lib\clang` to `C:\Program
+Files\AMD\ROCm\5.7\lib\clang`.
    
+
  * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
 **Building ROCm libraries:**
@@ -141,6 +155,20 @@ ninja -C build
 ```
 Throughout the examples  `DAMDGPU_TARGETS` is fully arches,to speed up the build. You can build with your need arches to reduce build times.
 eg, `DAMDGPU_TARGETS="gfx1031;"`
+
+**ROCm 5.7 (HIPSDK 5.7) Build Instructions:**
+
+*  Build with ROCm 5.7 and HIPSDK 5.7 **only if HipSDK 6 does not support your GPU architecture**.
+*  For building instructions, refer to the official `llama.cpp` documentation:
+[llama.cpp/build.md#hip](https://github.com/ggerganov/llama.cpp/blob/master/docs/build.md#hip)
+
+```
+set PATH=%HIP_PATH%\bin;%PATH%
+  
+cmake -S . -B build -G Ninja -DAMDGPU_TARGETS="gfx803;gfx900:xnack-" -DGGML_HIP=ON -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release
+  
+cmake --build build --config Release -j 8
+```
 
 After build.
 
