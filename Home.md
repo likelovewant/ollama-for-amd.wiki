@@ -22,7 +22,7 @@ in-depth assistance or get help from similiar issue.If you suspect the issue ori
  **Compilation Not Required? Try the Demo!**
 
 If you're not comfortable compiling or build the software yourself, no problem! You can skip the **development** steps and jump
-straight to using the [** Step 7 ,Demo Release Version**](https://github.com/likelovewant/ollama-for-amd/wiki#demo-release-version).
+straight to using the [** Step 7 ,Demo Release Version**](https://github.com/likelovewant/ollama-for-amd/wiki#7-demo-release-version).
 
 To use the demo, simply replace the `rocblas files` in the `Rocblas Support Section` with those provided in the
 demo release.
