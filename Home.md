@@ -37,9 +37,7 @@ architectures.").
 
 Follow the guide on [development.md](https://github.com/ollama/ollama/blob/main/docs/development.md#windows) for
 Windows development setup.
-* **Important( only for version before v0.4.0):** Make sure you have [Strawberry Perl](https://strawberryperl.com/) installed. If you encounter a
-build error like "ninja: build stopped: subcommand failed", try moving the Strawberry Perl environment path before
-the [MinGW-w64](https://www.mingw-w64.org/) path.（ Thanks ByronLeeeee for this tips)
+
 
 ## **Downloading & Editing**
 
