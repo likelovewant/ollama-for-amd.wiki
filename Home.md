@@ -86,7 +86,7 @@ gfx1100 to gfx1103； 1150：gfx1150；
 ## 3, Prepare ROCm
 * Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2/HIP SDK 5.7.1 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
-* **Important( only need when you build with rocm5.7, skip this steps if your drivers can correct detected for your old arches ( eg, gfx803 ,gfx90c,...):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the `amdhip64_6.dll` to `amdhip64.dll` in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
+* **Important( necessary when you build with rocm5.7( eg, gfx803 ,gfx90c,...):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the `amdhip64_6.dll` to `amdhip64.dll` in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
 
 * **Enable [HSA_OVERRIDE_GFX_VERSION](https://github.com/likelovewant/ollama-for-amd/wiki/Enable-HSA_OVERRIDE_GFX_VERSION-in-CODE) edits，optional for some undetected device in self-build, eg, gfx90c or gfx90c:xnack-:**  , More refer to [Previous-Ollama-Build-Steps]( https://github.com/likelovewant/ollama-for-amd/wiki/Previous-Ollama-Build-Steps)
 
