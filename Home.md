@@ -142,8 +142,10 @@ page](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues) f
 
 ## 4 , Building the ollama.exe:**
 ```
-cmake -B build -GNinja -DAMDGPU_TARGETS="gfx803;gfx900:xnack-;gfx902;gfx906:xnack-;gfx90c:xnack-;gfx1010:xnack-;gfx1011;gfx1012:xnack-;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150"
+cmake -B build -GNinja -DAMDGPU_TARGETS="gfx1031"
 ```
+Note : add more arches by simply add your gpu arch  in the `DAMDGPU_TARGETS` ... eg `gfx803;gfx900:xnack-;gfx902;gfx906:xnack-;gfx90c:xnack-;gfx1010:xnack-;gfx1011;gfx1012:xnack-;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150`
+
 Then run 
 ```
 cmake --build build --config Release
@@ -193,6 +195,8 @@ Finally, in a separate shell, run a model(eg):
    ```
 * **The Installer:**  After the build is complete, you'll find the `OllamaSetup.exe` installer in the `dist`
 folder. This will work exactly like the official release.
+* **Installer Build Broken in recent update:**  `OllamaSetup.exe` installer in the `dist`
+folder has not package all the build libs in `build\lib\ollama` and `rocmlibs`. if that's a necessary steps for you . simply manuly copy it in the Ollama program folder after installed the OllamaSetup.exe   (ie,`C:\Users\UsrName\AppData\Local\Programs\Ollama\lib\ollama\..` and `rocm` as show in demo release `ollama-windows-amd64.7z` on v0.5.9 or ollama official ) .
 
 ## 7, **Demo Release Version:**
 
@@ -207,7 +211,7 @@ within `C:\Users\usrname\AppData\Local\Programs\Ollama\lib\ollama` with those fr
 for 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2). or ROCmLibs for HIP SDK 5.7 (based on each release package)
 
    * **Important:** Ensure the `rocblas.dll` and `rocblas/library` folder you choose match your GPU architecture.
-   * Replace the existing files in your Ollama program folder (ie,C:\Users\UsrName\AppData\Local\Programs\Ollama\lib\ollama\rocm) with these downloaded libraries  .
+   * Replace the existing files in your Ollama program folder (ie,`C:\Users\UsrName\AppData\Local\Programs\Ollama\lib\ollama\rocm`) with these downloaded libraries  .
 
 4. **Start Serving:** Once everything is installed, run `ollama run llama3.1` in CMD OR Powershell to start your model or Skip step1 , navigate to your `ollama-windows-amd64` program directory and replace with your target rocmlibs and run `./ollama serve`.
 
