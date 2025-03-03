@@ -182,7 +182,7 @@ Finally, in a separate shell, run a model(eg):
 ```
 ./ollama run llama3
 ```
-
+Note: if that don't works for you ,then try build the ollama installer .
 
 ## 6, Building the Installer:**
 
@@ -214,7 +214,7 @@ simply update below content in `scripts\build_windows.ps1`line129  and change th
 
 1. **Install the Base Ollama Setup:** Start by running `OllamaSetup.exe`. This sets up the basic framework for
 Ollama.(optional,If you skip these steps, make sure to remove any existing Ollama clients to avoid version conflicts.)
-2. **Unzip and Replace Libraries:** Download `ollama-windows-amd64.7z` and unzip it. Then, replace the files
+2. **(optional)Unzip and Replace Libraries( update this steps no longer necessary if you had do the first steps unless you cannot rocm directory inside your ollama directory:** Download `ollama-windows-amd64.7z` and unzip it. Then, replace the files
 within `C:\Users\usrname\AppData\Local\Programs\Ollama\lib\ollama` with those from the extracted archive.
 3. **Match ROCm to Your GPU:** Download the appropriate ROCm libraries for your GPU architecture from [ROCmlibs
 for 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2). or ROCmLibs for HIP SDK 5.7 (based on each release package)
@@ -232,7 +232,10 @@ This repository serves as an example, and won't be regularly updated.
 [ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
 
 [ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+
 * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
+
+**HIP SDK 6.2.4 Notes:** The ollama build with hip 6.1 should also works with rocmlibs for 6.2.4.
 
 **Multi gpu Notes:** if your has multi gpu and the arches not on the support lists . please consider build your rocmlibs and olloma as the guide in [development-guide](https://github.com/likelovewant/ollama-for-amd/wiki/Home/_edit#development-guide) .
 
