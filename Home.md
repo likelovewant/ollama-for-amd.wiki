@@ -57,7 +57,8 @@ or simpley clone this repo.
    ```
   "AMDGPU_TARGETS": "gfx900;gfx940;gfx941;gfx942;gfx1010;gfx1012;gfx1030;gfx1100;gfx1101;gfx1102;gfx906:xnack-;gfx908:xnack-;gfx90a:xnack+;gfx90a:xnack-"
    ```
-
+    * Throughout the examples  `AMDGPU_TARGETS` is all the arches,to speed up the build. You can build with your need arches to reduce build times.
+eg, `DAMDGPU_TARGETS="gfx1031;"`
    * Add your desired GPU models to this list (see examples in the original text).
    **Example Additional GPUs for This Repo:**（[AMD-GPU-Arches-lists-Info](https://github.com/likelovewant/ollama-for-amd/wiki/AMD-GPU-Arches-lists-Info)) or get info from [techpowerup.com ](https://www.techpowerup.com/gpu-specs/)
 
@@ -142,9 +143,8 @@ page](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues) f
 
 ## 4 , Building the ollama.exe:**
 ```
-cmake -B build -GNinja -DAMDGPU_TARGETS="gfx1031"
+cmake -B build -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 ```
-Note : add more arches by simply add your gpu arch  in the `DAMDGPU_TARGETS` ... eg `gfx803;gfx900:xnack-;gfx902;gfx906:xnack-;gfx90c:xnack-;gfx1010:xnack-;gfx1011;gfx1012:xnack-;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150`
 
 Then run 
 ```
@@ -155,8 +155,7 @@ or
 ```
 ninja -C build
 ```
-Throughout the examples  `DAMDGPU_TARGETS` is fully arches,to speed up the build. You can build with your need arches to reduce build times.
-eg, `DAMDGPU_TARGETS="gfx1031;"`
+
 
 **ROCm 5.7 (HIPSDK 5.7) Build Instructions:**
 
@@ -197,6 +196,16 @@ Finally, in a separate shell, run a model(eg):
 folder. This will work exactly like the official release.
 * **Installer Build Broken in recent update:**  `OllamaSetup.exe` installer in the `dist`
 folder has not package all the build libs in `build\lib\ollama` and `rocmlibs`. if that's a necessary steps for you . simply manuly copy it in the Ollama program folder after installed the OllamaSetup.exe   (ie,`C:\Users\UsrName\AppData\Local\Programs\Ollama\lib\ollama\..` and `rocm` as show in demo release `ollama-windows-amd64.7z` on v0.5.9 or ollama official ) .
+* **Installer Build Broken in recent update for rocm5.7:**
+simply update below content in `scripts\build_windows.ps1`line129  and change the `rocm6` in `CMakePresets.json` to `rocm5`
+```
+            & cmake --fresh --preset "ROCm 5" -G Ninja `
+                 -DCMAKE_C_COMPILER="$env:HIP_PATH\bin\clang.exe" `
+                 -DCMAKE_CXX_COMPILER="$env:HIP_PATH\bin\clang++.exe" `
+                 -DCMAKE_HIP_COMPILER="$env:HIP_PATH\bin\clang++.exe" `
+                 -DCMAKE_HIP_ARCHITECTURES="gfx803;gfx902;gfx1103;gfx900:xnack-;gfx90c:xnack-;" `
+                 --install-prefix $script:DIST_DIR
+```
 
 ## 7, **Demo Release Version:**
 
