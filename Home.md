@@ -72,31 +72,28 @@ official support lists .
 list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(900|94[012]|101[02]|1030|110[012])$")
 ```
 meaning :
-gfx900 gfx940、gfx941、gfx942 gfx1010、gfx1012 gfx1030 gfx1100、gfx1101、gfx1102
+`gfx900 gfx940、gfx941、gfx942 gfx1010、gfx1012 gfx1030 gfx1100、gfx1101、gfx1102`
 
 update list on this repo 
 
 ```
 list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(803|900(:xnack-)|902|90c(:xnack-)|1010(:xnack-)|1011|1012(:xnack-)|103[0-6]|110[0-3]|1150)$")
 ```
- meaning ：gfx803 ；gfx900:xnack-；gfx902；gfx906:xnack-；gfx90c:xnack-；gfx1010:xnack-； gfx1011；gfx1012:xnack-；gfx1030 to gfx1036；
-gfx1100 to gfx1103； 1150：gfx1150；
+ meaning ：`gfx803 ；gfx900:xnack-；gfx902；gfx906:xnack-；gfx90c:xnack-；gfx1010:xnack-； gfx1011；gfx1012:xnack-；gfx1030 to gfx1036；
+gfx1100 to gfx1103； 1150：gfx1150；`
 
 
 ## **ROCm Support**
 ## 3, Prepare ROCm
-* Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2/HIP SDK 5.7.1 from
+* Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2/HIP SDK 6.2.4 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
-* **Important( necessary when you build with rocm5.7( eg, gfx803 ,gfx90c,...):** Currently, HIP SDK 5.7 is out of supported. can be enabled by change the `amdhip64_6.dll` to `amdhip64.dll` in [line 38 amd_hip_windows.go](https://github.com/ollama/ollama/blob/main/discover/amd_hip_windows.go) and line 27,change the `C:\\Program Files\\AMD\\ROCm\\6.1\\bin"` to `C:\\Program Files\\AMD\\ROCm\\5.7\\bin"` in [line 26 /discover/amd_windows.go](https://github.com/likelovewant/ollama-for-amd/blob/main/gpu/amd_windows.go)
-
-* **Enable [HSA_OVERRIDE_GFX_VERSION](https://github.com/likelovewant/ollama-for-amd/wiki/Enable-HSA_OVERRIDE_GFX_VERSION-in-CODE) edits，optional for some undetected device in self-build, eg, gfx90c or gfx90c:xnack-:**  , More refer to [Previous-Ollama-Build-Steps]( https://github.com/likelovewant/ollama-for-amd/wiki/Previous-Ollama-Build-Steps)
 
 **Official AMD ROCm Supported GPUs:**
 You can find a complete list of officially supported GPUs here:
 [rocm.docs.amd.com](https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html)
 
 For **supported GPUs**, please use the official ROCm version from AMD also the Ollama Official. You don't need to build anything unless you
-want to learn how. (Examples:gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030 gfx1100 gfx1101 gfx1102)
+want to learn how. (Examples:`gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030 gfx1100 gfx1101 gfx1102`)
 
 **If your GPU is not on the list:**
 * **Try pre-built ROCm libraries:**
@@ -104,23 +101,12 @@ want to learn how. (Examples:gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx1030
 
 [ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
 
-[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+[ROCmLibs for HIP SDK 6.2.4](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.2.4)
 
 >  [!NOTE]
-> * **ROCm 5.7 Compatibility Issue:** The latest `llama.cpp` upstream version has broken support for ROCm 5.7 during
-local testing.
+> **Using ROCm5 Build Refer to **[build-ollama-with-ROCm5](https://github.com/likelovewant/ollama-for-amd/wiki/Ollama-Build-Instructions-%E2%80%90-Using-ROCm5)
 
-> * **Temporary Workaround:** There is a workaround to fix this issue. by copying the following files from
-ROCm 6.1 (or any other llvm with clang) (located at `C:\Program Files\AMD\ROCm\6.1\bin`) to ROCm 5.7 (located at `C:\Program
-Files\AMD\ROCm\5.7\bin`):
-
-    * `clang.exe` `clang++.exe` `clang-cl.exe`  `clang-format.exe` `clang-offload-bundler.exe`
-
-   Additionally, copy the entire directory " 19" from `C:\Program Files\AMD\ROCm\6.1\lib\clang` to `C:\Program
-Files\AMD\ROCm\5.7\lib\clang`.
-   
-
- * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
+ * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1031`).
 
 **Building ROCm libraries:**
 * You may need to build `rocblas` yourself if a pre-built version is not available for your GPU.
@@ -134,7 +120,7 @@ Files\AMD\ROCm\5.7\lib\clang`.
 3. **Replace `library` within `rocblas\library`:** This ensures your code uses the correct library files.
 4. **Add `bin` in the PATH:** eg , C:\Program Files\AMD\ROCm\6.1\bin\ to `Path`( systeme envrimental , PATH , most people forgot this)
 
-(change the path to 5.7 if you want to work on HIP 5.7 )
+(change the path to 6.2 if you want to work on HIP 6.2 )
 
 **Community Support:**
 
@@ -157,32 +143,6 @@ ninja -C build
 ```
 
 
-**ROCm 5.7 (HIPSDK 5.7) Build Instructions:**
-
-*  Build with ROCm 5.7 and HIPSDK 5.7 **only if HipSDK 6 does not support your GPU architecture**.
-*  For building instructions, refer to the official `llama.cpp` documentation:
-[llama.cpp/build.md#hip](https://github.com/ggerganov/llama.cpp/blob/master/docs/build.md#hip)
-
-```
-set PATH=%HIP_PATH%\bin;%PATH%
-  
-cmake -S . -B build -G Ninja -DAMDGPU_TARGETS="gfx803;gfx900:xnack-" -DGGML_HIP=ON -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release
-  
-cmake --build build --config Release -j 8
-```
-
-After build.
-
-## 5, Start Server
-you can start the server in your `Ollama `directory:
-```
-go run . serve
-```
-Finally, in a separate shell, run a model(eg):
-```
-./ollama run llama3
-```
-Note: if that don't works for you ,then try build the ollama installer .
 
 ## 6, Building the Installer:**
 
@@ -194,18 +154,8 @@ Note: if that don't works for you ,then try build the ollama installer .
    ```
 * **The Installer:**  After the build is complete, you'll find the `OllamaSetup.exe` installer in the `dist`
 folder. This will work exactly like the official release.
-* **Installer Build Broken in recent update:**  `OllamaSetup.exe` installer in the `dist`
+* **If The Installer Build Broken in recent update:**  `OllamaSetup.exe` installer in the `dist`
 folder has not package all the build libs in `build\lib\ollama` and `rocmlibs`. if that's a necessary steps for you . simply manuly copy it in the Ollama program folder after installed the OllamaSetup.exe   (ie,`C:\Users\UsrName\AppData\Local\Programs\Ollama\lib\ollama\..` and `rocm` as show in demo release `ollama-windows-amd64.7z` on v0.5.9 or ollama official ) .
-* **Installer Build Broken in recent update for rocm5.7:**
-simply update below content in `scripts\build_windows.ps1`line129  and change the `rocm6` in `CMakePresets.json` to `rocm5`
-```
-            & cmake --fresh --preset "ROCm 5" -G Ninja `
-                 -DCMAKE_C_COMPILER="$env:HIP_PATH\bin\clang.exe" `
-                 -DCMAKE_CXX_COMPILER="$env:HIP_PATH\bin\clang++.exe" `
-                 -DCMAKE_HIP_COMPILER="$env:HIP_PATH\bin\clang++.exe" `
-                 -DCMAKE_HIP_ARCHITECTURES="gfx803;gfx902;gfx1103;gfx900:xnack-;gfx90c:xnack-;" `
-                 --install-prefix $script:DIST_DIR
-```
 
 ## 7, **Demo Release Version:**
 
@@ -213,8 +163,8 @@ simply update below content in `scripts\build_windows.ps1`line129  and change th
 [ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases).
 
 1. **Install the Base Ollama Setup:** Start by running `OllamaSetup.exe`. This sets up the basic framework for
-Ollama.(optional,If you skip these steps, make sure to remove any existing Ollama clients to avoid version conflicts.)
-2. **(optional)Unzip and Replace Libraries( update this steps no longer necessary if you had do the first steps unless you cannot rocm directory inside your ollama directory:** Download `ollama-windows-amd64.7z` and unzip it. Then, replace the files
+Ollama.(optional,If you skip these steps, make sure to remove any existing Ollama clients to avoid version conflicts. `remove the ollama program directory` or `delete` it `not uninstall` . As the `uninstall` will also remove ollama download `models)`
+2. **(optional)Unzip and Replace Libraries( update this steps no longer necessary if you had do the first steps unless you do not have rocm directory inside your ollama directory:** Download `ollama-windows-amd64.7z` and unzip it. Then, replace the files
 within `C:\Users\usrname\AppData\Local\Programs\Ollama\lib\ollama` with those from the extracted archive.
 3. **Match ROCm to Your GPU:** Download the appropriate ROCm libraries for your GPU architecture from [ROCmlibs
 for 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2). or ROCmLibs for HIP SDK 5.7 (based on each release package)
@@ -233,11 +183,24 @@ This repository serves as an example, and won't be regularly updated.
 
 [ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
 
+[ROCmLibs for HIP SDK 6.2.4](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.2.4)
+
 * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
 
 **HIP SDK 6.2.4 Notes:** The ollama build with hip 6.1 should also works with rocmlibs for 6.2.4.
 
 **Multi gpu Notes:** if your has multi gpu and the arches not on the support lists . please consider build your rocmlibs and olloma as the guide in [development-guide](https://github.com/likelovewant/ollama-for-amd/wiki/Home/_edit#development-guide) .
+>  [!NOTE]
+> **Why the install steps are so `complex`** The installation process might seem complex because the ROCm libraries are quite large. The Ollama package for all supported architectures can be over 2GB in zipped format, and even larger when unzipped – which you don't actually
+need.To simplify this by breaking it into two manageable steps.For an even easier solution, consider using ByronLeeeee's
+[Ollama-For-AMD-Installer](https://github.com/ByronLeeeee/Ollama-For-AMD-Installer). It streamlines the update and
+replacement of libraries with a simple click.
+
+We aim to simplify this by breaking it into two manageable steps.
+
+For an even easier solution, consider using ByronLeeeee's
+[Ollama-For-AMD-Installer](https://github.com/ByronLeeeee/Ollama-For-AMD-Installer). It streamlines the update and
+replacement of libraries with a simple click.
 
 
 >  [!NOTE]
