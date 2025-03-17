@@ -107,3 +107,13 @@ edit the value `-DCMAKE_HIP_ARCHITECTURES="gfx803;gfx902;gfx1103;gfx900:xnack-;g
 folder. This will work exactly like the official release.
 * ** If the Installer Build Broken in recent update:**  `OllamaSetup.exe` installer in the `dist`
 folder has not package all the build libs in `build\lib\ollama` and `rocmlibs`. if that's a necessary steps for you . simply manuly copy it in the Ollama program folder after installed the OllamaSetup.exe   (ie,`C:\Users\UsrName\AppData\Local\Programs\Ollama\lib\ollama\..` and `rocm` as show in demo release `ollama-windows-amd64.7z` on v0.5.9 or ollama official ) .
+
+If the build installer not show the latest version tag, try change the `scripts\build_windows.ps1` line 50
+From 
+```
+$data=(git describe --tags --first-parent --abbrev=7 --long --dirty --always)
+```
+To 
+```
+$data = git tag --sort=-creatordate | Select-Object -First 1
+```
