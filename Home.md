@@ -50,9 +50,9 @@ Windows development setup.
 or simpley clone this repo.
 
 2. **Edit the `CMakePresets.json` File:**
-* Locate this file:[CMakePresets.json](https://github.com/ollama/ollama/blob/main/CMakePresets.json)
+* Locate this file:[CMakePresets.json](https://github.com/ollama/ollama/llama/server/CMakePresets.json)
 
-   * Add your GPU model to the existing list at line 59. Here's an example of the official supported list:
+   * Add your GPU model to the existing list at line 181. Here's an example of the official supported list:
 
    ```
   "AMDGPU_TARGETS": "gfx900;gfx940;gfx941;gfx942;gfx1010;gfx1012;gfx1030;gfx1100;gfx1101;gfx1102;gfx906:xnack-;gfx908:xnack-;gfx90a:xnack+;gfx90a:xnack-"
@@ -65,27 +65,11 @@ eg, `DAMDGPU_TARGETS="gfx1031;"`
   
   `"gfx803"(rocm5),"gfx900:xnack-"(rocm5), "gfx902" (rocm5),"gfx90c:xnack-"(rocm5,only available at self-build),//"gfx906:xnack-","gfx1010:xnack-", "gfx1011", "gfx1012:xnack-", "gfx1031", "gfx1032", "gfx1034", "gfx1035", "gfx1036","gfx1103", "gfx1150"`
 
-while also need to edit `CMakeLists.txt` in line 99
-
-official support lists .
-```
-list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(900|94[012]|101[02]|1030|110[012])$")
-```
-meaning :
-`gfx900 gfx940、gfx941、gfx942 gfx1010、gfx1012 gfx1030 gfx1100、gfx1101、gfx1102`
-
-update list on this repo 
-
-```
-list(FILTER AMDGPU_TARGETS INCLUDE REGEX "^gfx(803|900(:xnack-)|902|90c(:xnack-)|1010(:xnack-)|1011|1012(:xnack-)|103[0-6]|110[0-3]|1150)$")
-```
- meaning ：`gfx803 ；gfx900:xnack-；gfx902；gfx906:xnack-；gfx90c:xnack-；gfx1010:xnack-； gfx1011；gfx1012:xnack-；gfx1030 to gfx1036；
-gfx1100 to gfx1103； 1150：gfx1150；`
 
 
 ## **ROCm Support**
 ## 3, Prepare ROCm
-* Ensure you have a compatible Hip SDK installed. Install HIP SDK 6.1.2/HIP SDK 6.2.4 from
+* Ensure you have a compatible Hip SDK installed. Install HIP SDK 7.1 from
 [hip-sdk](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html).
 
 **Official AMD ROCm Supported GPUs:**
@@ -99,12 +83,7 @@ want to learn how. (Examples:`gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx103
 * **Try pre-built ROCm libraries:**
     * Some pre-built `rocblas` libraries are available for specific GPUs at:
 
-[ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
-
-[ROCmLibs for HIP SDK 6.2.4](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.2.4)
-
->  [!NOTE]
-> **Using ROCm5 Build Refer to **[build-ollama-with-ROCm5](https://github.com/likelovewant/ollama-for-amd/wiki/Ollama-Build-Instructions-%E2%80%90-Using-ROCm5)
+[ROCmLibs for HIP SDK 7.1.1](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.7.1.1)
 
  * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1031`).
 
@@ -115,12 +94,12 @@ want to learn how. (Examples:`gfx900 gfx940 gfx941 gfx942 gfx1010 gfx1012 gfx103
 
 **Installing and Replacing Libraries:**
 
-1. **Install HIP SDK:** This will create a `C:\Program Files\AMD\ROCm\6.1\bin` folder.
-2. **Place `rocblas.dll` in the `C:\Program Files\AMD\ROCm\6.1\bin` folder.** Replace any existing `rocblas.dll`.
+1. **Install HIP SDK:** This will create a `C:\Program Files\AMD\ROCm\7.1\bin` folder.
+2. **Place `rocblas.dll` in the `C:\Program Files\AMD\ROCm\7.1\bin` folder.** Replace any existing `rocblas.dll`.
 3. **Replace `library` within `rocblas\library`:** This ensures your code uses the correct library files.
-4. **Add `bin` in the PATH:** eg , C:\Program Files\AMD\ROCm\6.1\bin\ to `Path`( systeme envrimental , PATH , most people forgot this)
+4. **Add `bin` in the PATH:** eg , C:\Program Files\AMD\ROCm\7.1\bin\ to `Path`( systeme envrimental , PATH , most people forgot this)
 
-(change the path to 6.2 if you want to work on HIP 6.2 )
+(change the path to 7.1 if you want to work on HIP 7.1 )
 
 **Community Support:**
 
@@ -129,20 +108,13 @@ page](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/issues) f
 
 ## 4 , Building the ollama.exe:**
 ```
-cmake -B build -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+cmake -B build . -DOLLAMA_LLAMA_BACKENDS=rocm_v7_1 -DCMAKE_HIP_ARCHITECTURES=gfx1100
 ```
 
 Then run 
 ```
-cmake --build build --config Release
+cmake --build build --parallel 8
 ```
-or 
-
-```
-ninja -C build
-```
-
-
 
 ## 6, Building the Installer:**
 
@@ -167,7 +139,7 @@ Ollama.(optional,If you skip these steps, make sure to remove any existing Ollam
 2. **(optional)Unzip and Replace Libraries( update this steps no longer necessary if you had do the first steps unless you do not have rocm directory inside your ollama directory:** Download `ollama-windows-amd64.7z` and unzip it. Then, replace the files
 within `C:\Users\usrname\AppData\Local\Programs\Ollama\lib\ollama` with those from the extracted archive.
 3. **Match ROCm to Your GPU:** Download the appropriate ROCm libraries for your GPU architecture from [ROCmlibs
-for 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2). or ROCmLibs for HIP SDK 5.7 (based on each release package)
+for 7.1.1](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.7.1.1). 
 
    * **Important:** Ensure the `rocblas.dll` and `rocblas/library` folder you choose match your GPU architecture.
    * Replace the existing files in your Ollama program folder (ie,`C:\Users\UsrName\AppData\Local\Programs\Ollama\lib\ollama\rocm`) with these downloaded libraries  .
@@ -179,15 +151,10 @@ This repository serves as an example, and won't be regularly updated.
 **Try pre-built ROCm libraries:**
 * Some pre-built `rocblas` libraries are available for specific GPUs at:
 
-[ROCmLibs for HIP SDK 6.1.2](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.1.2)
+[ROCmLibs for HIP SDK 7.1.1](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.7.1.1)
 
-[ROCmLibs for HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
-
-[ROCmLibs for HIP SDK 6.2.4](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.2.4)
 
 * Choose the appropriate library based on your GPU model (e.g., `gfx902`, `gfx1032`).
-
-**HIP SDK 6.2.4 Notes:** The ollama build with hip 6.1 should also works with rocmlibs for 6.2.4.
 
 **Multi gpu Notes:** if your has multi gpu and the arches not on the support lists . please consider build your rocmlibs and olloma as the guide in [development-guide](https://github.com/likelovewant/ollama-for-amd/wiki/Home/_edit#development-guide) .
 >  [!NOTE]
@@ -204,10 +171,9 @@ replacement of libraries with a simple click.
 
 
 >  [!NOTE]
-> **gfx1103 (AMD 780M)**  is natively supported by this repository, so no file replacements are needed.
-> For v0.5.4 or before usage refer to [previous-emo-release-version](https://github.com/likelovewant/ollama-for-amd/wiki/Previous-Ollama-Build-Steps#demo-release-version)
-
->>**gfx803**  hip memory error fixed by this rocm 5.7 libs[rocm.gfx803.optic.test.version.7z for rocm5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.5.7/rocm.gfx803.optic.test.version.7z)  in rocm 5.7 ,received feedback for gfx900 series ( gfx803;gfx900:xnack,gfx90c:xnack-...) can not detacted in Hip SDK 6.1.2 and forward . please consider build ollama with rocm5.7 yourself if there is no `ollama-windows-amd64-rocm5.7.7z` package available at release page .the ROCmlibs for 5.7 available at [HIP SDK 5.7](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.5.7)
+> **gfx1103 (AMD 780M) or integrated GPUs **  For integrated GPUs (e.g., gfx1103, gfx1151…)
+Set the environment variable OLLAMA_IGPU_ENABLE=1.
+[Learn how to set environment variables on Windows](https://www.computerhope.com/issues/ch000549.htm). Otherwise, your GPU may not be detected.
 
 ***
 >  [!NOTE]
